@@ -1,6 +1,7 @@
 ---
 title: Add your own code
 description: Add your own state, services and drivers in three steps: a provider in your project, a swapped driver, a package of your own.
+type: reference
 ---
 
 # Add your own code

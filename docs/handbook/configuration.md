@@ -1,6 +1,7 @@
 ---
 title: Configuration
 description: How kitrrc.ts, config files, providers and environment variables fit together.
+type: reference
 ---
 
 # Configuration

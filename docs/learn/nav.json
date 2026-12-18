@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Build your first app",
+    "pages": [
+      { "slug": "index" },
+      { "slug": "create-an-app" },
+      { "slug": "add-a-page" },
+      { "slug": "load-data" },
+      { "slug": "add-a-form" },
+      { "slug": "ship-it" }
+    ]
+  }
+]

@@ -1,49 +1,44 @@
 [
   {
-    "title": "Start here",
+    "title": "Start",
     "pages": [
-      {
-        "slug": "what-is-kitr"
-      },
-      {
-        "slug": "getting-started"
-      },
-      {
-        "slug": "project-structure"
-      },
-      {
-        "slug": "configuration"
-      }
+      { "slug": "what-is-kitr" },
+      { "slug": "getting-started" },
+      { "slug": "project-structure" }
     ]
   },
   {
-    "title": "Concepts",
+    "title": "Build",
     "pages": [
-      {
-        "slug": "data"
-      },
-      {
-        "slug": "agents"
-      },
-      {
-        "slug": "compare"
-      }
+      { "slug": "pages" },
+      { "slug": "data" },
+      { "slug": "forms" },
+      { "slug": "sign-in" },
+      { "slug": "database" },
+      { "slug": "styling" },
+      { "slug": "testing" }
     ]
   },
   {
-    "title": "Extend",
+    "title": "Ship",
     "pages": [
+      { "slug": "deploy" },
+      { "slug": "desktop-app" },
+      { "slug": "phone-app" }
+    ]
+  },
+  {
+    "title": "Understand",
+    "pages": [
+      { "slug": "how-data-works" },
+      { "slug": "compare" },
+      { "slug": "agents" },
       {
-        "slug": "extending"
-      },
-      {
-        "slug": "building-packages"
-      },
-      {
-        "slug": "package-contract",
-        "source": "../package-contract.md",
-        "title": "Package contract",
-        "description": "How a package plugs into kitr add, the CLI and the build: questions, codemods, commands, generators."
+        "slug": "design",
+        "source": "../design.md",
+        "title": "Design decisions",
+        "description": "The rules behind kitr's architecture and what each one means for your code.",
+        "type": "explanation"
       }
     ]
   },
@@ -54,46 +49,59 @@
         "slug": "cli",
         "source": "../cli.md",
         "title": "CLI",
-        "description": "Every kitr command and flag."
+        "description": "Every kitr command and flag.",
+        "type": "reference"
       },
+      { "slug": "configuration" },
       {
         "slug": "kits",
         "source": "../kits.md",
         "title": "Kits",
-        "description": "What each kit sets up, what the presets scaffold, and how to write a kit of your own."
+        "description": "What each kit sets up, what the presets scaffold, and how to write a kit of your own.",
+        "type": "reference"
       },
       {
         "slug": "platforms",
         "source": "../platforms.md",
         "title": "Platforms",
-        "description": "Web, server, desktop and mobile platforms: options, commands and layout."
-      },
-      {
-        "slug": "data-sources",
-        "source": "../data.md",
-        "title": "Choosing a data source",
-        "description": "Actions, API routes, HTTP or realtime: which one to use, what each kit chose and how they mix."
+        "description": "Web, server, desktop and mobile platforms: options, commands and layout.",
+        "type": "reference"
       },
       {
         "slug": "packages",
         "source": "../packages.md",
         "title": "Packages",
-        "description": "What each package provides and which kit includes it."
+        "description": "What each package provides and which kit includes it.",
+        "type": "reference"
+      },
+      {
+        "slug": "data-sources",
+        "source": "../data.md",
+        "title": "Choosing a data source",
+        "description": "Actions, API routes, HTTP or realtime: which one to use, what each kit chose and how they mix.",
+        "type": "reference"
+      },
+      { "slug": "glossary" }
+    ]
+  },
+  {
+    "title": "Extend kitr",
+    "pages": [
+      { "slug": "extending" },
+      { "slug": "building-packages" },
+      {
+        "slug": "package-contract",
+        "source": "../package-contract.md",
+        "title": "Package contract",
+        "description": "How a package plugs into kitr add, the CLI and the build: questions, codemods, commands, generators.",
+        "type": "reference"
       },
       {
         "slug": "entry-points",
         "source": "../entry-points.md",
         "title": "Entry points",
-        "description": "How @kitr/* packages wrap upstream libraries, and the rules behind them."
-      },
-      {
-        "slug": "design",
-        "source": "../design.md",
-        "title": "Design decisions",
-        "description": "The rules behind kitr's architecture and what each one means for your code."
-      },
-      {
-        "slug": "glossary"
+        "description": "How @kitr/* packages wrap upstream libraries, and the rules behind them.",
+        "type": "reference"
       }
     ]
   }

@@ -1,6 +1,7 @@
 ---
 title: Built for agents
 description: Why kitr suits coding agents, how to install the Claude Code plugin, and what an agent gets from the CLI.
+type: explanation
 ---
 
 # Built for agents

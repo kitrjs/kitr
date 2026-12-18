@@ -1,6 +1,7 @@
 ---
 title: What is kitr
 description: The mental model for kitr in five minutes: platforms, packages, kits and providers, and what it is built on.
+type: explanation
 ---
 
 # What is kitr
