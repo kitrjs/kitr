@@ -11,7 +11,7 @@ time: 5 min
 Every page is a React component in `app/pages`, listed once in `app/routes.ts`. One command writes both. In a second terminal, inside `tracker`:
 
 ```sh
-npx kitr make:page projects
+kitr make:page projects
 ```
 
 It writes `app/pages/projects.tsx` and adds one line to the list of pages:

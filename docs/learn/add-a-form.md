@@ -13,7 +13,7 @@ A form needs the same rules in two places: in the browser, so people see mistake
 ## 1. Write the rules once
 
 ```sh
-npx kitr make:validator project
+kitr make:validator project
 ```
 
 It writes the schema with [Zod](https://zod.dev). The name needs at least two characters:

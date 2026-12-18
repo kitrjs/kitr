@@ -11,7 +11,7 @@ time: 5 min
 Run this in the folder where you keep your projects:
 
 ```sh
-npx @kitr/kitr new tracker --kit fullstack
+kitr new tracker --kit fullstack
 ```
 
 It creates a `tracker` folder, installs everything and makes the first git commit. It takes about a minute. Then start it:

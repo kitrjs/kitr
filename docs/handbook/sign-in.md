@@ -15,7 +15,7 @@ type: how-to
 Cookie sessions need a CSRF check, so another site cannot send requests as your user. [Shield](/packages/shield) adds it, with security headers:
 
 ```sh
-npx kitr add shield
+kitr add shield
 ```
 
 ## 2. Users and sessions on the server
@@ -98,7 +98,7 @@ export default defineConfig({ adapter, signInPath: '/sign-in' })
 ## 5. The sign-in page
 
 ```sh
-npx kitr make:page sign-in
+kitr make:page sign-in
 ```
 
 ```tsx

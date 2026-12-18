@@ -9,7 +9,10 @@ type: how-to
 A phone app in kitr is another **platform**: the same `app/` folder, wrapped by [Capacitor](https://capacitorjs.com/docs) into an iOS and an Android project. Start a new one with the mobile kit:
 
 ```sh
-npx @kitr/kitr new acme-billing --kit mobile --targets ios,android
+kitr new acme-billing --kit mobile --targets ios,android
+```
+
+```sh
 cd acme-billing
 ```
 
@@ -22,15 +25,15 @@ You need Xcode (macOS only) for iOS or Android Studio for Android, set up as [Ca
 The id is copied into the native projects on the first build, so set it before:
 
 ```sh
-npx kitr config phone appId com.acme.billing
-npx kitr config phone appName "Acme Billing"
+kitr config phone appId com.acme.billing
+kitr config phone appName "Acme Billing"
 ```
 
 ## Run it in a simulator
 
 ```sh
-npx kitr build phone
-npx kitr dev phone --target ios
+kitr build phone
+kitr dev phone --target ios
 ```
 
 The simulator loads your pages from your machine and updates as you edit. Use `--target android` for the Android emulator, or `--device <id>` for a phone on a cable. `npx kitr dev site` runs the same app in a desktop browser.

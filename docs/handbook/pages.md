@@ -9,7 +9,7 @@ type: how-to
 Add a page with one command:
 
 ```sh
-npx kitr make:page projects
+kitr make:page projects
 ```
 
 It writes `app/pages/projects.tsx` and adds `.page('/projects', ...)` to `app/routes.ts`, the one list of every page in your app. Link to it with `Link`, which only accepts paths from that list:

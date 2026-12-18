@@ -9,7 +9,7 @@ type: how-to
 Write the rules once as a schema, use it in the form and on the server, and send the values with a mutation. The [tutorial's form step](/learn/add-a-form) builds this end to end; this page is the short version.
 
 ```sh
-npx kitr make:validator project
+kitr make:validator project
 ```
 
 ```ts

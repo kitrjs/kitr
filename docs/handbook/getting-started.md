@@ -9,7 +9,10 @@ type: reference
 New to kitr? [Build your first app](/learn) walks through these commands one at a time, in about 25 minutes. This page is the short version.
 
 ```sh
-npx @kitr/kitr new my-app --kit fullstack
+kitr new my-app --kit fullstack
+```
+
+```sh
 cd my-app
 npm run dev
 ```

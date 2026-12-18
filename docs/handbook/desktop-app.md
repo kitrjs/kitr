@@ -9,7 +9,10 @@ type: how-to
 A desktop app in kitr is a second **platform**: the same `app/` folder, built into an [Electron](https://www.electronjs.org/docs/latest) window. Start a new one with the desktop kit:
 
 ```sh
-npx @kitr/kitr new acme-desk --kit desktop
+kitr new acme-desk --kit desktop
+```
+
+```sh
 cd acme-desk
 npx kitr dev app
 ```
@@ -40,8 +43,8 @@ Your pages never import `electron`. Anything they need from the operating system
 ## Name the window
 
 ```sh
-npx kitr config app title "Acme Billing"
-npx kitr config app appId com.acme.billing
+kitr config app title "Acme Billing"
+kitr config app appId com.acme.billing
 ```
 
 ## Build the installers

@@ -67,7 +67,7 @@ The choice is saved and follows the system setting until someone picks. A small 
 ## Add ready-made components
 
 ```sh
-npx kitr ui add dialog
+kitr ui add dialog
 ```
 
 It copies the component into `app/components/ui/`, where it is yours to change. Any [shadcn](https://ui.shadcn.com)-compatible component works. Merge class names with `cn()` so a `className` prop can override the defaults.
