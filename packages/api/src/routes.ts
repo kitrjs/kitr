@@ -132,7 +132,7 @@ export interface ResourceOptions {
  */
 export type HttpMethodFn<K extends ExtensionKey, R extends TableMap, Method extends HttpMethod> = <
   Path extends string,
-  H extends RouteHandler<Path, V>,
+  const H extends RouteHandler<Path, V>,
   Name extends string = never,
   V extends Validators = never,
 >(
