@@ -21,11 +21,7 @@
   },
   {
     "title": "Ship",
-    "pages": [
-      { "slug": "deploy" },
-      { "slug": "desktop-app" },
-      { "slug": "phone-app" }
-    ]
+    "pages": [{ "slug": "deploy" }, { "slug": "desktop-app" }, { "slug": "phone-app" }]
   },
   {
     "title": "Understand",
