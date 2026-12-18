@@ -203,10 +203,10 @@ export function createSessionController<TUser extends AuthUser>(
     }
   }
 
-  const signedIn = async (
-    ctx: ControllerContext<any>,
-    user: TUser,
-  ): Promise<SessionPayload<TUser>> => {
+  /** What sign-in and sign-up answer: always a user, which is what `sessionAdapter`'s `signIn` takes. */
+  type SignedIn = SessionPayload<TUser> & { user: TUser }
+
+  const signedIn = async (ctx: ControllerContext<any>, user: TUser): Promise<SignedIn> => {
     const record = await sessions.create(user.id, ctx.event.res.headers, {
       request: ctx.request.headers,
     })
@@ -273,7 +273,7 @@ export function createSessionController<TUser extends AuthUser>(
     }
 
     /** `POST` `{ email, password }`: check the password, start a session (new id) and set the cookie. */
-    async signIn(ctx: ControllerContext<Credentials>): Promise<SessionPayload<TUser>> {
+    async signIn(ctx: ControllerContext<Credentials>): Promise<SignedIn> {
       checkCsrf(ctx)
       const stored = await users.findByEmail(ctx.body.email)
       dummyHash ??= hashPassword(crypto.randomUUID())
@@ -287,7 +287,7 @@ export function createSessionController<TUser extends AuthUser>(
     }
 
     /** `POST` `{ email, password, name? }`: create the user, send the verification email and sign them in. */
-    async signUp(ctx: ControllerContext<SignUp>): Promise<SessionPayload<TUser>> {
+    async signUp(ctx: ControllerContext<SignUp>): Promise<SignedIn> {
       checkCsrf(ctx)
       if (await users.findByEmail(ctx.body.email))
         throw new KitrError('CONFLICT', 'That email is already registered')
