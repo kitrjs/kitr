@@ -9,7 +9,12 @@ import { copyExample, freePort, kitr, kitrBin, remove, startProcess } from './he
 const kits: Array<{ example: string; page: string; api?: string; env?: Record<string, string> }> = [
   { example: 'app', page: '/' },
   { example: 'dashboard', page: '/' },
-  { example: 'fullstack', page: '/', api: '/api/health' },
+  {
+    example: 'fullstack',
+    page: '/',
+    api: '/api/health',
+    env: { SESSION_SECRET: 'integration-test-secret-at-least-32-chars' },
+  },
   {
     example: 'saas',
     page: '/sign-in',

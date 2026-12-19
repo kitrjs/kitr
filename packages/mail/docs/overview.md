@@ -25,10 +25,10 @@ Adds `@kitr/mail`, its provider, `config/mail.ts`, an example template and the p
 Generate a template with `kitr make:mail order-shipped`:
 
 ```tsx
-// server/mail/order_shipped.tsx
+// server/mail/order-shipped.tsx
 import { defineMail } from '@kitr/mail'
 
-export const orderShippedMail = defineMail<{ firstName: string; orderId: string }>('order_shipped', {
+export const orderShippedMail = defineMail<{ firstName: string; orderId: string }>('order-shipped', {
   subject: ({ orderId }) => `Order ${orderId} has shipped`,
   preview: { firstName: 'Ada', orderId: '1042' },
   render: ({ firstName, orderId }) => (
@@ -46,10 +46,10 @@ export const orderShippedMail = defineMail<{ firstName: string; orderId: string 
 Send it from a controller:
 
 ```ts
-// server/controllers/orders_controller.ts
+// server/controllers/orders-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { useMailer } from '@kitr/mail'
-import { orderShippedMail } from '#server/mail/order_shipped'
+import { orderShippedMail } from '#server/mail/order-shipped'
 
 export default class OrdersController {
   async ship({ app, params }: HttpContext<{ id: string }>) {

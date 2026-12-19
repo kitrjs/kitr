@@ -257,7 +257,7 @@ export const teamInviteMail = defineMail<TeamInviteProps>('team_invite', {
 Every message has a text part, for clients that show no HTML and for spam filters. Left out, it is derived from the HTML with `htmlToText()`:
 
 ```ts
-// scripts/text_preview.ts
+// scripts/text-preview.ts
 import { htmlToText } from '@kitr/mail'
 
 htmlToText(
@@ -705,7 +705,7 @@ Set the key on the host and the same deploy boots and sends. Before you go live:
 `createMailer(options)` returns a mailer with no app or container, for scripts, single-template tests or a custom renderer:
 
 ```ts
-// scripts/send_digest.ts
+// scripts/send-digest.ts
 import { render } from '@react-email/render'
 import { createMailer, createResendTransport } from '@kitr/mail'
 import { teamInviteMail } from '#server/mail/team_invite'

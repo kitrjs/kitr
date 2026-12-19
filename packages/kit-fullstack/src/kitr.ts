@@ -1,14 +1,14 @@
 import { definePackage } from '@kitr/core/package'
 
 /**
- * `kitr new --kit fullstack`: The app kit plus a server-rendered web platform, an API server, actions, api and realtime channels.
+ * `kitr new --kit fullstack`: Server-rendered pages, an API server and cookie-session sign-in in one app, with forms, actions and realtime channels.
  */
 export default definePackage({
   name: 'fullstack',
   kind: 'kit',
   kit: {
     description:
-      'The app kit plus a server-rendered web platform, an API server, actions, api and realtime channels.',
+      'Server-rendered pages, an API server and cookie-session sign-in in one app, with forms, actions and realtime channels.',
     platforms: {
       site: {
         type: 'web',
@@ -28,13 +28,17 @@ export default definePackage({
       'tailwind',
       'theme',
       'toast',
-      'auth',
       'storage',
       'testing',
       'seo',
       'actions',
       'api',
       'realtime',
+      // Security headers, rate limits and the CSRF check the session's sign-in form needs.
+      'shield',
+      // Cookie sessions: sign-in, sign-up and server-rendered guards. After api, so its routes join
+      // the server table. No email verification until `kitr add mail`.
+      { name: 'auth', answers: { provider: 'session', emails: false } },
     ],
     components: [
       'icon',

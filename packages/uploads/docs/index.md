@@ -381,7 +381,7 @@ Every response also carries `X-Content-Type-Options: nosniff` and a sandboxing c
 `servedFileHeaders(type, name, { data })` from `@kitr/uploads/server` returns those headers for routes you write yourself. Pass the bytes in `data` so the type comes from them. For an HTML upload:
 
 ```ts
-// server/check_headers.ts
+// server/check-headers.ts
 import { servedFileHeaders } from '@kitr/uploads/server'
 
 const html = new TextEncoder().encode('<script>alert(1)</script>')
@@ -420,7 +420,7 @@ export default defineConfig({
 A controller then hands out five-minute links:
 
 ```ts
-// server/controllers/order_invoices_controller.ts
+// server/controllers/order-invoices-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { KitrError } from '@kitr/kitr/app'
 import { useUploads } from '@kitr/uploads/server'

@@ -501,7 +501,7 @@ r.ws('/ws', {
 The session controller from [@kitr/auth](/packages/auth) calls a hook after it revokes every session of a user, so one line connects the two:
 
 ```ts
-// server/controllers/auth_controller.ts
+// server/controllers/auth-controller.ts
 import { createSessionController } from '@kitr/auth/server'
 import { realtime } from '#server/realtime'
 import { sessions, users } from '#server/auth'
@@ -589,7 +589,7 @@ export default defineConfig({
 From a Node script or a test, call `createSocketClient` with a full URL (Node 22 and later ship a global `WebSocket`):
 
 ```ts
-// scripts/watch_project.ts
+// scripts/watch-project.ts
 import { channel, createSocketClient } from '@kitr/realtime'
 import { projectChannel } from '#app/channels/projects'
 
@@ -789,7 +789,7 @@ pnpm add ioredis
 Create the adapter once, in its own file, and pass it to every realtime link on the route table:
 
 ```ts
-// server/realtime_adapter.ts
+// server/realtime-adapter.ts
 import { Redis } from 'ioredis'
 import { createRedisRealtimeAdapter } from '@kitr/realtime/server'
 
@@ -804,7 +804,7 @@ export const realtimeAdapter = createRedisRealtimeAdapter(
 import { defineRoutes } from '@kitr/kitr/app'
 import realtime from '@kitr/realtime/routes'
 import { projectChannel } from '#app/channels/projects'
-import { realtimeAdapter } from './realtime_adapter'
+import { realtimeAdapter } from './realtime-adapter'
 
 export const routes = defineRoutes([realtime], (r) =>
   r.ws('/api/ws', { channels: [projectChannel], adapter: realtimeAdapter }),
@@ -1080,7 +1080,7 @@ A real transport also resubscribes after reconnecting. See [`SocketTransport`](/
 A `RealtimeAdapter` carries emits between instances; implement it to use another bus. `subscribe(topic, handler)` starts delivering a topic's messages and returns the function that stops it, and `publish(topic, payload)` sends to every instance and returns how many received it. This one wraps Postgres `LISTEN`/`NOTIFY` with [`pg`](https://node-postgres.com):
 
 ```ts
-// server/realtime/postgres_adapter.ts
+// server/realtime/postgres-adapter.ts
 import { createHash } from 'node:crypto'
 import type { RealtimeAdapter } from '@kitr/realtime/server'
 import type { Client } from 'pg'

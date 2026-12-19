@@ -6,5 +6,7 @@ export const env = createEnv({
     VITE_APP_NAME: e.string({ default: 'fullstack' }),
     VITE_API_URL: e.url({ default: 'http://localhost:3333' }),
   },
-  server: {},
+  server: {
+    SESSION_SECRET: e.string({ optional: true }),
+  },
 })

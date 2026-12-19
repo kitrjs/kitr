@@ -1,6 +1,7 @@
 ---
 title: Glossary
 description: The words kitr uses, each in one line: platform, package, kit, provider, contract, effects and more.
+type: reference
 ---
 
 # Glossary

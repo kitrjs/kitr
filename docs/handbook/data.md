@@ -1,86 +1,110 @@
 ---
-title: Loading and saving data
-description: The one idea that ties kitr together, a single contract for every data source.
+title: Load and save data
+description: Serve data from the server, load it before a page renders, and save changes so every screen updates.
+type: how-to
 ---
 
-# Loading and saving data
+# Load and save data
 
-> [!SUMMARY]
-> Every data source in kitr produces queries, mutations and subscriptions. Components use only those three, so you can swap a REST endpoint for a server action without touching them.
+Data takes four small pieces, and the types flow through all of them: a **controller** on the server, a **route** that exposes it, a **query** or **mutation** that names it on the page, and the **page** that uses it. The [tutorial's data step](/learn/load-data) builds them one at a time.
 
-Apps get data from many places: a REST API someone else built, your own API routes, server functions, a WebSocket. Usually each comes with its own way of loading, caching and reporting errors, and your components end up knowing which is which.
-
-In kitr, every source produces the same three things:
-
-| Kind | What it does | Example |
-| --- | --- | --- |
-| **Query** | Reads data | The list of projects |
-| **Mutation** | Changes data, then says what in the cache is now out of date | Rename a project |
-| **Subscription** | A stream of events that update the cache | A teammate renamed a project |
-
-Components only ever use queries, mutations and subscriptions. Swap a REST endpoint for a server action and no component changes.
-
-## Where contracts come from
+## Load a list
 
 ```ts
-// An existing REST API (kitr add http)
-queryFrom(httpQuery(http, { path: 'projects', key: () => projectKeys.list() }))
-
-// Your own API routes (kitr add api)
-queryFrom(api.projects.index.query())
-
-// A server action (kitr add actions) is already a query: use it by name
-useQuery('projects.list')
-
-// Hand-written, for anything else
-queryFrom({ key: () => projectKeys.list(), fetch: () => getProjectsSomehow() })
+// server/controllers/projects-controller.ts
+export default class ProjectsController {
+  async index() {
+    return [{ id: '1', name: 'Website relaunch' }]
+  }
+}
 ```
 
-All of them give you the same object, used the same way:
+```ts
+// server/routes.ts
+r.resource('projects', ProjectsController)
+```
+
+```ts
+// app/queries/projects.ts
+import { queryFrom } from '@kitr/query'
+import { api } from '#app/api/client'
+
+export const projectsQuery = queryFrom(api.projects.index.query())
+```
+
+```ts
+// app/routes.ts
+.page('/projects', {
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(projectsQuery.options({})),
+  lazy: () => import('./pages/projects'),
+})
+```
 
 ```tsx
-const { data } = useSuspenseQuery(projectsQuery.options())
+// app/pages/projects.tsx
+import { useSuspenseQuery } from '@kitr/query'
+import { projectsQuery } from '#app/queries/projects'
+
+export default function ProjectsPage() {
+  const { data: projects } = useSuspenseQuery(projectsQuery.options({}))
+  return <ul>{projects.map((project) => <li key={project.id}>{project.name}</li>)}</ul>
+}
 ```
 
-## Effects instead of manual refetching
+The loader fetches before the page renders, so the first HTML already contains the list. The query caches it, so coming back to the page shows it at once.
 
-The most common bug in data-heavy apps is a screen that shows stale data after a save. kitr fixes it at the source: a mutation declares what it changes.
+`npx kitr make:controller projects --resource` writes a controller with all five methods.
+
+## What a resource answers
+
+| Controller method | Request | Client call |
+| --- | --- | --- |
+| `index` | `GET /api/projects` | `api.projects.index()` |
+| `store` | `POST /api/projects` | `api.projects.store({ body })` |
+| `show` | `GET /api/projects/:id` | `api.projects.show({ params: { id } })` |
+| `update` | `PATCH /api/projects/:id` | `api.projects.update({ params: { id }, body })` |
+| `destroy` | `DELETE /api/projects/:id` | `api.projects.destroy({ params: { id } })` |
+
+Only the methods your controller has become routes. For anything else, add a single route: `r.get('/projects/:id/stats', [ProjectsController, 'stats'], { name: 'projects.stats' })`.
+
+## Save a change
+
+A mutation sends the change and says which cached data it makes stale. Every screen that shows that data refetches; no component has to know about the others.
 
 ```ts
-export const renameProject = mutationFrom(
-  api.projects.update.mutation({
-    effects: (project) => ({
-      set: [{ key: projectKeys.detail(project.id), data: project }], // update this entry now
-      invalidate: [projectKeys.lists()],                              // refetch every list
-    }),
-  }),
+// app/queries/projects.ts
+export const createProject = mutationFrom(
+  api.projects.store.mutation({ effects: { invalidate: [api.projects.index.key()] } }),
 )
 ```
 
-Every screen showing that project or a list of projects updates, without any component knowing the others exist. A realtime channel event can carry the same effects, so a change made in another browser lands in the same cache.
-
-## Keys
-
-A **key** names a piece of data in the cache. `createKeys` makes them consistent so effects can find what to update:
-
-```ts
-const projectKeys = createKeys('projects')
-
-projectKeys.all            // ['projects']                       everything about projects
-projectKeys.lists()        // ['projects', 'list']               every list
-projectKeys.list({ page }) // ['projects', 'list', { page: 2 }]  one list
-projectKeys.detail(id)     // ['projects', 'detail', '42']       one project
+```tsx
+// in a component
+const create = useMutation(createProject)
+await create.mutateAsync({ body: { name: 'Docs rewrite' } })
 ```
 
-Invalidating a key also invalidates every key that starts with it.
+Don't call `queryClient.invalidateQueries` in the component; declare the effect on the mutation, so every place that saves gets it right.
 
-## Errors
+## Keep it in a database
 
-Whatever the source, a failure arrives as a `KitrError` with `code`, `status`, `message` and, for validation failures, `fieldErrors`. [Forms](/packages/forms) puts `fieldErrors` under the right inputs automatically.
+The controller is where data comes from. Swap the in-memory list for a [database](/docs/database) and nothing else changes.
 
-## Learn more
+<details>
+<summary>Options: server actions, an existing REST API, live updates</summary>
 
-- [Query](/packages/query): the full API
-- [HTTP](/packages/http), [API routes](/packages/api), [server actions](/packages/actions), [realtime channels](/packages/realtime): the sources
+| Instead of API routes | Use it when | Start here |
+| --- | --- | --- |
+| Server actions (`kitr add actions`) | Only your own pages call the server, and you want no URLs to design | [Actions](/packages/actions) |
+| An existing REST API (`kitr add http`) | Someone else owns the API | [HTTP](/packages/http) |
+| Realtime channels (`kitr add realtime`) | Changes must appear in other browsers at once | [Live updates](/guides/live-updates) |
 
-Which source to use for which job, and what each kit chose: [Choosing a data source](/docs/data-sources).
+All of them produce the same queries and mutations, so pages do not change when you switch. [How data works](/docs/how-data-works) explains why.
+
+</details>
+
+## Next steps
+
+- [Forms](/docs/forms): save what people type.
+- [API routes](/packages/api/guide): validation, middleware, groups and OpenAPI.

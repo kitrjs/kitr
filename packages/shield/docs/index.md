@@ -381,7 +381,7 @@ The cookie is `Path=/`, `SameSite=Lax`, plus `Secure` in production. It is not `
 With [@kitr/http](/packages/http), you do nothing. With plain `fetch`, read the cookie and send it:
 
 ```ts
-// app/lib/post_json.ts
+// app/lib/post-json.ts
 function csrfToken(): string | undefined {
   const match = document.cookie.match(/(?:^|;\s*)kitr-csrf=([^;]+)/)
   return match ? decodeURIComponent(match[1]!) : undefined
@@ -480,7 +480,7 @@ The window is fixed: it starts with a client's first request and resets `windowM
 The config sets one limit for the whole server. For a stricter limit on one route, such as sign-in, wrap `rateLimit()` in a middleware for that path and add it after the shield:
 
 ```ts
-// server/security/sign_in_limit.ts
+// server/security/sign-in-limit.ts
 import { rateLimit } from '@kitr/shield'
 import type { Middleware } from 'h3'
 
@@ -497,7 +497,7 @@ import { createServer } from '@kitr/server'
 import { shield } from '@kitr/shield'
 import { config } from '../config'
 import rc from '../kitrrc'
-import { signInLimit } from './security/sign_in_limit'
+import { signInLimit } from './security/sign-in-limit'
 
 export const server = createServer({ providers: rc.providers, config })
 // Security headers, CORS, rate limit and CSRF from config/shield.ts.
@@ -734,7 +734,7 @@ interface RateLimitStore {
 The default memory store counts per process; `createRedisRateLimitStore` shares counters through Redis. Any other shared store is one method. This one uses a [Cloudflare Workers KV](https://developers.cloudflare.com/kv/) namespace, which suits Workers without Redis. KV is eventually consistent, so the limit is approximate across locations:
 
 ```ts
-// server/security/kv_rate_limit_store.ts
+// server/security/kv-rate-limit-store.ts
 import type { RateLimitStore } from '@kitr/shield'
 
 interface KvNamespace {
@@ -762,7 +762,7 @@ Register it in the config:
 ```ts
 // config/shield.ts
 import { defineConfig } from '@kitr/shield'
-import { createKvRateLimitStore } from '#server/security/kv_rate_limit_store'
+import { createKvRateLimitStore } from '#server/security/kv-rate-limit-store'
 import { env } from 'cloudflare:workers'
 
 export default defineConfig({

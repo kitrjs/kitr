@@ -157,7 +157,7 @@ export const warmReportsJob = defineJob('warm-reports', {
 `remember(key, fn, options)` returns the cached value when there is one. On a miss it runs `fn`, stores what it returns and returns that:
 
 ```ts
-// server/reports/team_summary.ts
+// server/reports/team-summary.ts
 import type { Cache } from '@kitr/cache'
 import { countOpenInvoices } from '#server/repositories/invoices'
 
@@ -203,7 +203,7 @@ export async function loadReportForEveryone(cache: Cache) {
 Sharing a run works inside one server process. A failure is not cached, so a database blip does not leave a broken answer in place; waiting callers get the same error and the next call tries again:
 
 ```ts
-// server/rates/eur_rate.ts
+// server/rates/eur-rate.ts
 import type { Cache } from '@kitr/cache'
 import { fetchRate } from '#server/rates/client'
 
@@ -303,7 +303,7 @@ A tag that matches nothing is not an error. Tag by the records a result depends 
 `cached(cache, fn, options)` turns a function into one that remembers its results, one entry per argument list, named by `options.key`:
 
 ```ts
-// server/rates/exchange_rate.ts
+// server/rates/exchange-rate.ts
 import { type Cache, cached } from '@kitr/cache'
 import { fetchRate } from '#server/rates/client'
 
@@ -321,7 +321,7 @@ Call it with the app's cache wherever you need a rate:
 // server/controllers/orders-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { useCache } from '@kitr/cache'
-import { exchangeRate } from '#server/rates/exchange_rate'
+import { exchangeRate } from '#server/rates/exchange-rate'
 
 export default class OrdersController {
   async total({ app }: HttpContext) {
@@ -381,7 +381,7 @@ export async function budgetExample(app: KitrApp) {
 Values pass through JSON. Plain objects, arrays, strings, numbers, booleans and `null` round-trip exactly; other types change shape:
 
 ```ts
-// server/orders/last_order.ts
+// server/orders/last-order.ts
 import { useCache } from '@kitr/cache'
 import type { KitrApp } from '@kitr/kitr/app'
 
@@ -506,7 +506,7 @@ REDIS_URL=redis://localhost:6379
 `createCache()` builds a cache with the memory driver and no app. Vitest's fake timers move the clock past a ttl:
 
 ```ts
-// server/reports/team_summary.test.ts
+// server/reports/team-summary.test.ts
 import { createCache } from '@kitr/cache'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -585,7 +585,7 @@ A driver implements `CacheDriver`: a `name` and six async methods over strings. 
 Drivers compose. This one wraps another and counts hits and misses, which helps tune ttls:
 
 ```ts
-// server/cache/counting_driver.ts
+// server/cache/counting-driver.ts
 import type { CacheDriver } from '@kitr/cache'
 
 export function countingDriver(inner: CacheDriver) {
@@ -613,7 +613,7 @@ Register it in the config like any other driver:
 ```ts
 // config/cache.ts
 import { createMemoryCacheDriver, defineConfig } from '@kitr/cache'
-import { countingDriver } from '#server/cache/counting_driver'
+import { countingDriver } from '#server/cache/counting-driver'
 
 export const cacheStats = countingDriver(createMemoryCacheDriver())
 

@@ -30,6 +30,7 @@
     "@kitr/router": "workspace:*",
     "@kitr/seo": "workspace:*",
     "@kitr/server": "workspace:*",
+    "@kitr/shield": "workspace:*",
     "@kitr/state": "workspace:*",
     "@kitr/storage": "workspace:*",
     "@kitr/table": "workspace:*",

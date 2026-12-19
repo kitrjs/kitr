@@ -14,7 +14,7 @@ This guide adds that to `acme-projects`, the app from [Build a full-stack app](/
 
 ## Before you start
 
-You need the project from [Build a full-stack app](/guides/fullstack-app), with its Postgres database and Drizzle schema. The `fullstack` kit already includes [Auth](/packages/auth): `config/auth.ts`, `app/abilities.ts` and the session in the router context exist. In another project, run `kitr add auth` first.
+You need the project from [Build a full-stack app](/guides/fullstack-app), with its Postgres database and Drizzle schema. The `fullstack` kit already signs people in with the pieces [Auth](/packages/auth) ships, kept in memory ([Sign-in](/docs/sign-in) shows how to use them). This guide replaces them with your own tables, endpoints and sessions over Postgres, so you can see every moving part. In a project without a server, add one with `kitr add server api` first.
 
 [Auth](/packages/auth) ships the server pieces (`createCookieSession`, `hashPassword`, a `UserProvider` interface and `createSessionController` in `@kitr/auth/server`; the `saas` kit uses them as they come). This guide writes the same few endpoints by hand, in your own API, so you can see every moving part; swap in the shipped pieces once you have. To use a hosted provider or [Better Auth](https://www.better-auth.com/docs) instead, swap the adapter in "Connect the browser to the session"; everything after that section stays the same.
 

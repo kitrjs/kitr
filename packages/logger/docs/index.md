@@ -345,7 +345,7 @@ export default defineConfig({
 To ship to an HTTP endpoint, buffer records and send them in batches:
 
 ```ts
-// server/log_shipper.ts
+// server/log-shipper.ts
 import type { LogRecord } from '@kitr/logger'
 
 const buffer: LogRecord[] = []
@@ -373,7 +373,7 @@ setInterval(flushLogs, 5_000).unref()
 ```ts
 // config/logger.ts
 import { defineConfig } from '@kitr/logger'
-import { shipLog } from '#server/log_shipper'
+import { shipLog } from '#server/log-shipper'
 
 export default defineConfig({ name: 'app', format: 'json', write: shipLog })
 ```
@@ -386,7 +386,7 @@ export default defineConfig({ name: 'app', format: 'json', write: shipLog })
 `createLogger(options)` takes the same options as `config/logger.ts`. Use it in scripts or anywhere no app exists:
 
 ```ts
-// scripts/import_projects.ts
+// scripts/import-projects.ts
 import { createLogger } from '@kitr/logger'
 
 const logger = createLogger({ name: 'import', level: 'debug' })

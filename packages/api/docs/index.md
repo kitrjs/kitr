@@ -398,7 +398,7 @@ The context carries everything about the request:
 A new controller instance is built per request from that request's container. List the bindings its constructor needs in `static inject`:
 
 ```ts
-// server/controllers/projects_controller.ts
+// server/controllers/projects-controller.ts
 import type { Db } from '#server/db'
 
 export default class ProjectsController {
@@ -720,7 +720,7 @@ Every response carries `ratelimit-limit`, `ratelimit-remaining` and `ratelimit-r
 > Counters live in process memory, so behind a load balancer the real limit is `max` times the number of instances. Pass a shared store for one limit:
 
 ```ts
-// server/security/invite_limit.ts
+// server/security/invite-limit.ts
 import { rateLimit } from '@kitr/api'
 import { createRedisRateLimitStore } from '@kitr/shield'
 import { Redis } from 'ioredis'

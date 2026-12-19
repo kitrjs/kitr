@@ -9,6 +9,7 @@ import { createContext } from '../src/context'
 import {
   createPlatformContext,
   literal,
+  loadDotEnv,
   loadPlatforms,
   parseFlags,
   pipeLines,
@@ -497,5 +498,27 @@ describe('platform output prefixes', () => {
       process.stdout.write = write
     }
     expect(lines.join('')).toBe('[api] one\n[api] two\n')
+  })
+})
+
+describe('loadDotEnv', () => {
+  it('reads .env for dev and start, without overriding what the shell or host set', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kitr-env-'))
+    try {
+      writeFileSync(
+        join(root, '.env'),
+        '# comment\nSESSION_SECRET=from-file\nPORT=4000\nEMPTY=\nQUOTED="a b"\n',
+      )
+      const env: NodeJS.ProcessEnv = { PORT: '8080' }
+      loadDotEnv(createContext({ root }), env)
+      expect(env).toEqual({ PORT: '8080', SESSION_SECRET: 'from-file', QUOTED: 'a b' })
+      // No .env, no change.
+      rmSync(join(root, '.env'))
+      const untouched: NodeJS.ProcessEnv = {}
+      loadDotEnv(createContext({ root }), untouched)
+      expect(untouched).toEqual({})
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 })

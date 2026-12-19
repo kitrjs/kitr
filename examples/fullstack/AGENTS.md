@@ -73,11 +73,6 @@ This app is built with kitr. Each section below is maintained by `kitr add`.
 
 - Toasts: `toast('Saved')`, `toast.success()`, `.error()`, `.info()`, `.warning()`, `toast.promise()` and `toastError(error)` from `@kitr/toast`. Callable from any module, not only components; the provider mounts the toaster, so never render a `<Toaster />` yourself. Position and colours live in `config/toast.ts`.
 
-## kitr: auth
-
-- Guard routes with `beforeLoad: requireAuth()` (from `@kitr/router`) on a layout route; permissions with `can('projects.update', { subject })` or `useCan()` in components.
-- The session is `useSession()` / `useUser()` from `@kitr/auth`. Abilities are plain functions in `app/abilities.ts`, shared with the API middleware (`@kitr/auth/server`).
-
 ## kitr: storage
 
 - Persisted values are declared once in `app/storage.ts` (`defineStorage` for local/session storage, `defineCookie` for cookies) and never read through `localStorage`/`document.cookie` directly.
@@ -102,7 +97,7 @@ This app is built with kitr. Each section below is maintained by `kitr add`.
 
 ## kitr: api
 
-- Endpoints: `server/routes.ts` (`defineRoutes([api], ...)` with `.get/.post/.resource` from `@kitr/api/routes`; realtime adds `.ws` to the same table), controllers in `server/controllers/<name>_controller.ts` (`kitr make:controller <name> --resource`). Validators go in `static validation = { store: { body: schema } }`.
+- Endpoints: `server/routes.ts` (`defineRoutes([api], ...)` with `.get/.post/.resource` from `@kitr/api/routes`; realtime adds `.ws` to the same table), controllers in `server/controllers/<name>-controller.ts` (`kitr make:controller <name> --resource`). Validators go in `static validation = { store: { body: schema } }`.
 - Actions are for this app's own UI; API routes are for anything else (mobile, partners, webhooks) or when you want REST + OpenAPI.
 - The client is typed from `ServerRoutes` (`typeof routes.$types`); call `registerRoutes(api, routes.toJSON())` or use `kitr api:sync` to write the route table and openapi.json.
 
@@ -110,6 +105,18 @@ This app is built with kitr. Each section below is maintained by `kitr add`.
 
 - Channels are defined once in `app/channels/*.ts` with `defineChannel` and served by `.ws(path, { channels })` (or `.sse`) on the server route table (`server/routes.ts`, methods from `@kitr/realtime/routes`). The server emits with `app.container.use('realtime').use(channel, params).emit(event, data)` (`{ app }` is on every HttpContext and job); components subscribe with `useChannel(realtime(), channel, params)` from `@kitr/realtime/react` and events update the query cache via `effects`.
 - Switch transports in `config/realtime.ts`: `socket.io` (rooms, adapters; client from `@kitr/realtime/socket.io`) or `sse` (plain HTTP, no upgrade; server from `@kitr/realtime/sse/server`).
+
+## kitr: shield
+
+- `shield(server)` in `server/main.ts` applies `config/shield.ts`: security headers, CORS, rate limiting and CSRF. Rate-limited requests get 429 with RateLimit-* headers; CSRF failures get 403. Do not add helmet/cors by hand; tune the config instead.
+- The Content-Security-Policy allows inline scripts and styles only with the request's nonce: write `<script nonce={useCspNonce()}>` (from `@kitr/shield`) for inline tags; `<ThemeScript />` and Start's own scripts already carry it. Do not add `'unsafe-inline'` to the policy.
+
+## kitr: auth
+
+- Guard routes with `beforeLoad: requireAuth()` (from `@kitr/router`) on a layout route; permissions with `can('projects.update', { subject })` or `useCan()` in components.
+- The session is `useSession()` / `useUser()` from `@kitr/auth`. Abilities are plain functions in `app/abilities.ts`, shared with the API middleware (`@kitr/auth/server`).
+- Server-rendered guards: `beforeLoad: async (ctx) => { await ensureSession(ctx); await requireAuth()(ctx) }` (`ensureSession` is from `@kitr/auth`; drop the return value of the guard, it is not serializable), so the session is read from the request during SSR and from `GET /api/auth/session` in the browser.
+- Sessions are HttpOnly cookies: `server/auth.ts` holds the session service and the `UserProvider` (swap the in-memory users and store for your database and Redis), `server/controllers/auth-controller.ts` the routes. Pages render inside `runWithSession` (app/server.ts). Never put a token in localStorage.
 
 ## kitr: vite
 

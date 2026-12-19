@@ -21,7 +21,7 @@ Every flag is listed under [Create a project](cli.md#create-a-project). [kitr.de
 | `blank` | none | none | none |
 | `app` | `site: web({ mode: 'spa' })` | query, tailwind, theme, testing | none |
 | `dashboard` | `site: web({ mode: 'spa' })` | http, forms, table, state, tailwind, theme, toast, auth, storage, mocks, testing | icon, button, input, label, card, form, data-table, page-header, empty-state, theme-toggle, app-shell |
-| `fullstack` | `site: web({ mode: 'ssr' })`, `api: server()` | the dashboard kit without mocks, plus seo, actions, api, realtime | the dashboard kit's eleven |
+| `fullstack` | `site: web({ mode: 'ssr' })`, `api: server()` | the dashboard kit without mocks, plus seo, actions, api, realtime, shield, with cookie-session sign-in | the dashboard kit's eleven |
 | `server` | `api: server()` | logger, api, db, realtime, testing. No React. | none |
 
 ### blank
@@ -40,7 +40,7 @@ A single-page app for an API you already have. Data comes through `http`, pointe
 
 ### fullstack
 
-The dashboard kit, rendered on the server, with an API server beside it. The UI calls its server through `actions` in `app/actions/`, and `api` routes in `server/routes.ts` serve other clients. `kitr dev` runs both. The [full-stack guide](/guides/fullstack-app) walks through it.
+The dashboard kit, rendered on the server, with an API server beside it. The UI calls its server through `actions` in `app/actions/`, and `api` routes in `server/routes.ts` serve other clients. People sign in with a cookie session: `/sign-in` signs in and creates accounts, and [Sign-in](/docs/sign-in) shows how to protect pages and endpoints with it. `kitr dev` runs both platforms. The [full-stack guide](/guides/fullstack-app) walks through it.
 
 ### server
 

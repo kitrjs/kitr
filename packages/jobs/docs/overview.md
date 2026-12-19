@@ -25,11 +25,11 @@ Adds `@kitr/jobs`, its provider, `config/jobs.ts` and an example job. Adds [serv
 Generate a job with `kitr make:job generate-invoice`:
 
 ```ts
-// server/jobs/generate_invoice.ts
+// server/jobs/generate-invoice.ts
 import { defineJob } from '@kitr/jobs'
 import { z } from 'zod'
 
-export const generateInvoice = defineJob('generate_invoice', {
+export const generateInvoice = defineJob('generate-invoice', {
   schema: z.object({ teamId: z.string(), month: z.string().regex(/^\d{4}-\d{2}$/) }),
   retries: 3,
   async run({ teamId, month }, { attempt }) {
@@ -42,10 +42,10 @@ export const generateInvoice = defineJob('generate_invoice', {
 List it in `config/jobs.ts` next to the example, then dispatch it from a controller. `dispatch()` checks the payload, queues the job and resolves with its id straight away:
 
 ```ts
-// server/controllers/invoices_controller.ts
+// server/controllers/invoices-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { useJobs } from '@kitr/jobs'
-import { generateInvoice } from '#server/jobs/generate_invoice'
+import { generateInvoice } from '#server/jobs/generate-invoice'
 
 export default class InvoicesController {
   async store({ app, params, response }: HttpContext<{ teamId: string }>) {

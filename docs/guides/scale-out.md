@@ -72,7 +72,7 @@ Close the connection when the server stops, so a deploy does not cut a command i
 // server/providers/redis-provider.ts
 import { defineProvider } from '@kitr/kitr'
 import { redis } from '#server/redis'
-import { realtimeAdapter } from '#server/realtime_adapter'
+import { realtimeAdapter } from '#server/realtime-adapter'
 
 export default defineProvider({
   name: 'redis',
@@ -90,7 +90,7 @@ Add it last to `providers` in `kitrrc.ts`, so every other provider has shut down
 Grace's projects page subscribes to `teamProjectsChannel`, and Ada's action emits `created` on it. With two instances, Grace's socket may be on instance A while Ada's request is served by instance B. Create the realtime adapter:
 
 ```ts
-// server/realtime_adapter.ts
+// server/realtime-adapter.ts
 import { createRedisRealtimeAdapter } from '@kitr/realtime/server'
 import { redis } from '#server/redis'
 
@@ -103,7 +103,7 @@ Pass it to the socket link in `server/routes.ts`:
 // server/routes.ts
 // ...
 import { teamProjectsChannel } from '#app/channels/projects'
-import { realtimeAdapter } from '#server/realtime_adapter'
+import { realtimeAdapter } from '#server/realtime-adapter'
 
 export const routes = defineRoutes([api, realtime], (router) =>
   router.group('/api', (r) =>

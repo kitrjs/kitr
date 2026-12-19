@@ -1,6 +1,7 @@
 ---
 title: How kitr compares
 description: Where kitr overlaps with Next.js, Remix and React Router, TanStack Start, Expo, AdonisJS and Laravel, and when to pick each.
+type: explanation
 ---
 
 # How kitr compares

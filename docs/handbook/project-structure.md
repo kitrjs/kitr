@@ -1,6 +1,7 @@
 ---
 title: Project structure
 description: Where every kind of file in a kitr app lives, what it is called, and the command that writes it.
+type: explanation
 ---
 
 # Project structure

@@ -2,6 +2,24 @@ import { createApiClient, registerRoutes } from '@kitr/api/client'
 import type { ServerRoutes } from '#server/routes'
 import { routeTable } from './routes.gen'
 
-/** Typed, no codegen: route names, params, bodies and outputs come from the server table. */
-export const api = createApiClient<ServerRoutes>({ baseUrl: typeof window === 'undefined' ? `http://localhost:${process.env.PORT ?? 3000}` : '' })
+/**
+ * While a page renders on the server, an API call runs in this process against the kitr server,
+ * carrying the visitor's cookie, so loaders see the signed-in user. `import.meta.env.SSR` is false
+ * in the browser bundle, which drops all of it.
+ */
+async function serverFetch(request: Request): Promise<Response> {
+  const [{ getRequest }, { server }] = await Promise.all([
+    import('@tanstack/react-start/server'),
+    import('#server/main'),
+  ])
+  const cookie = getRequest().headers.get('cookie')
+  if (cookie) request.headers.set('cookie', cookie)
+  return server.fetch(request)
+}
+
+/** Typed, no codegen: route names, params, bodies and outputs come from the server table. The browser's cookie and CSRF token ride along. */
+export const api = createApiClient<ServerRoutes>({
+  baseUrl: import.meta.env.SSR ? 'http://localhost' : '',
+  ...(import.meta.env.SSR ? { fetch: serverFetch } : {}),
+})
 registerRoutes(api, [...routeTable])

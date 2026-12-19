@@ -210,6 +210,41 @@ describe('Codemods', () => {
     expect(readRcInfo(join(dir, 'kitrrc.ts')).packages).toEqual(['@kitr/http'])
   })
 
+  it('holds edits to files that do not exist yet until applyDeferred, as kitr new does for platforms', () => {
+    quiet()
+    const dir = project({ 'package.json': '{}', 'kitrrc.ts': rc })
+    const mods = new Codemods(createContext({ root: dir }))
+    mods.deferMissing()
+    mods.editFile('app/server.ts', (_mod, src) =>
+      src.replace('render(pages)', 'render(session(pages))'),
+    )
+    mods.attachToServer({
+      marker: 'shield(',
+      import: "import { shield } from '@kitr/shield'",
+      line: 'shield(server)',
+    })
+    mods.editFile('never/written.ts', () => 'x = 1')
+    // The platforms write their files after the packages ran.
+    mkdirSync(join(dir, 'app'), { recursive: true })
+    mkdirSync(join(dir, 'server'), { recursive: true })
+    writeFileSync(join(dir, 'app/server.ts'), 'render(pages)\n')
+    writeFileSync(
+      join(dir, 'server/main.ts'),
+      "import { createServer } from '@kitr/server'\n\nexport const server = createServer({})\n",
+    )
+    mods.applyDeferred()
+    expect(readFileSync(join(dir, 'app/server.ts'), 'utf8')).toBe('render(session(pages))\n')
+    const main = readFileSync(join(dir, 'server/main.ts'), 'utf8')
+    expect(main).toContain("import { shield } from '@kitr/shield'")
+    expect(main).toContain('shield(server)')
+    expect(existsSync(join(dir, 'never/written.ts'))).toBe(false)
+    // Once applied, a missing file is skipped again instead of held.
+    mods.editFile('later.ts', () => 'x = 1')
+    writeFileSync(join(dir, 'later.ts'), 'y = 2')
+    mods.applyDeferred()
+    expect(readFileSync(join(dir, 'later.ts'), 'utf8')).toBe('y = 2')
+  })
+
   it('adds a Vite plugin once', () => {
     quiet()
     const dir = project({

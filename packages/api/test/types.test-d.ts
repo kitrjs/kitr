@@ -86,6 +86,17 @@ describe('api route types', () => {
     api.projects.store({ body: { title: 'x' } })
   })
 
+  it('carries a controller method output when the route is a [Controller, method] tuple', () => {
+    const tuples = defineRoutes((r) =>
+      r
+        .get('/projects', [ProjectsController, 'index'], { name: 'projects.list' })
+        .get('/projects/:id', [ProjectsController, 'show'], { name: 'projects.find' }),
+    )
+    const client = createApiClient<typeof tuples.$types>({ baseUrl: '' })
+    expectTypeOf(client.projects.list).returns.resolves.toEqualTypeOf<Project[]>()
+    expectTypeOf(client.projects.find).returns.resolves.toEqualTypeOf<Project>()
+  })
+
   it('types validated query input as partial', () => {
     api.search({ query: { page: 2 } })
     api.search()

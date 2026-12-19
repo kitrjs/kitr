@@ -10,7 +10,8 @@ export const routes = defineRoutes([router], (r) =>
   r
     .root({ head, component: RootDocument })
     .page('/', { lazy: () => import('./pages/home') })
-    .page('/about', { lazy: () => import('./pages/about') }),
+    .page('/about', { lazy: () => import('./pages/about') })
+    .page('/sign-in', { lazy: () => import('./pages/sign-in') }),
 )
 
 export type AppRoutes = typeof routes.$types

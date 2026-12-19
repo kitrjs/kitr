@@ -1,6 +1,6 @@
 # @kitr/kit-fullstack
 
-**Fullstack kit.** Start the app kit with a server-rendered site, an API server, actions and realtime channels.
+**Fullstack kit.** Start an app with server-rendered pages, its own API and sign-in that works, in one project.
 
 ```sh
 pnpm dlx @kitr/kitr new my-app --kit fullstack

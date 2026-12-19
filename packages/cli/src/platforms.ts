@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
+import { parseEnv } from 'node:util'
 import {
   coerceOption,
   isPlatformInstance,
@@ -533,6 +534,17 @@ async function generateAll(ctx: ProjectContext) {
     )
 }
 
+/**
+ * Variables from the project's `.env`, for the servers `kitr dev` and `kitr start` run. What the
+ * shell or the host already set wins, so a host's settings are never overridden by a file.
+ */
+export function loadDotEnv(ctx: ProjectContext, env: NodeJS.ProcessEnv = process.env) {
+  const file = ctx.path('.env')
+  if (!existsSync(file)) return
+  for (const [key, value] of Object.entries(parseEnv(readFileSync(file, 'utf8'))))
+    if (env[key] === undefined && value !== '') env[key] = value
+}
+
 export async function runPlatforms(
   ctx: ProjectContext,
   hook: 'dev' | 'build' | 'start' | 'scaffold',
@@ -541,6 +553,7 @@ export async function runPlatforms(
   mode: 'parallel' | 'sequential' = hook === 'build' ? 'sequential' : 'parallel',
 ) {
   if (hook === 'dev' || hook === 'build') await generateAll(ctx)
+  if (hook === 'dev' || hook === 'start') loadDotEnv(ctx)
   const all = await loadPlatforms(ctx)
   const selected = selectPlatforms(all, names)
   const controller = new AbortController()

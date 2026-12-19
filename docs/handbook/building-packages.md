@@ -1,6 +1,7 @@
 ---
 title: Building a package
 description: Write a kitr package that the CLI can install and this site can list, with docs and a live example.
+type: reference
 ---
 
 # Building a package

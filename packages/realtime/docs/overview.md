@@ -47,7 +47,7 @@ export const projectChannel = defineChannel({
 Add `projectChannel` to the `.ws('/ws', { channels: [...] })` route in `server/routes.ts`, then emit from the controller that renames a project:
 
 ```ts
-// server/controllers/projects_controller.ts
+// server/controllers/projects-controller.ts
 app.container.use('realtime').use(projectChannel, { id: params.id }).emit('updated', project)
 ```
 

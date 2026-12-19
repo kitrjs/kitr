@@ -45,7 +45,7 @@ export default defineDb({
 Then read it anywhere on the server:
 
 ```ts
-// server/controllers/orders_controller.ts
+// server/controllers/orders-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { useDb } from '@kitr/db'
 import type { AppDb } from '#config/db'
