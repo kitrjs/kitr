@@ -47,4 +47,8 @@ export default function patch({ target }) {
       .get('/health'`,
   )
   prependTo(server, "import { addNote, listNotes } from '#app/e2e/notes-store'\n")
+
+  // The fixture endpoints are called straight from the tests, which hold no CSRF cookie; the kit's
+  // own endpoints keep the check (the sign-in tests cover it).
+  replaceIn(join(target, 'config/shield.ts'), 'csrf: {}', "csrf: { ignore: ['/api/e2e/'] }")
 }

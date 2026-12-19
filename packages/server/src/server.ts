@@ -128,10 +128,11 @@ export function createServer(options: CreateServerOptions = {}): KitrServer {
     silent: true,
     onError: (error, event) => {
       const response = errorToResponse(error, event, { production: inProduction(app) })
-      // A body nobody read is cancelled here with no reason, so the Node adapter does not
-      // print the error a second time when it tears the request stream down.
+      // A body nobody read (a POST refused by CSRF or auth middleware) is read to the end and
+      // dropped. Cancelling it instead closes the stream while Node is still pushing the request's
+      // bytes into it, which throws outside any handler and stops the process.
       const body = event.req.body
-      if (body && !body.locked) body.cancel().catch(() => {})
+      if (body && !body.locked) body.pipeTo(new WritableStream()).catch(() => {})
       // 5xx are bugs or outages: record them with the request id so logs and the client's
       // error reference line up. 4xx are expected and stay at debug level with the request line.
       if (response.status >= 500) {

@@ -203,8 +203,9 @@ test.describe('sign-in', () => {
     await page.getByLabel('Password').fill('a-long-password')
     await page.getByRole('button', { name: 'Create account' }).click()
     await expect(page).toHaveURL(/\/$/)
-    const session = await page.request.get('/api/auth/session')
-    expect(await session.json()).toMatchObject({ user: { email } })
+    // The browser holds the HttpOnly session cookie and sends it with the page's own requests.
+    const session = await page.evaluate(() => fetch('/api/auth/session').then((r) => r.json()))
+    expect(session).toMatchObject({ user: { email } })
     expect(errors.filter((e) => !/favicon/.test(e))).toEqual([])
   })
 
