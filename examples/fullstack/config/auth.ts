@@ -24,7 +24,7 @@ async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Pr
 }
 
 /**
- * The session lives in an HttpOnly cookie the server sets (server/controllers/auth_controller.ts);
+ * The session lives in an HttpOnly cookie the server sets (server/controllers/auth-controller.ts);
  * this adapter never sees a token. Server rendering reads the same session from the request.
  */
 const adapter = sessionAdapter<User, { email: string; password: string; create?: boolean }>({

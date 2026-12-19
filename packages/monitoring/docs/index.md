@@ -439,7 +439,7 @@ export default defineConfig({
 ```
 
 ```ts
-// scripts/should_report.ts
+// scripts/should-report.ts
 import { KitrError } from '@kitr/kitr/app'
 import { defaultShouldReport } from '@kitr/monitoring'
 
@@ -545,7 +545,7 @@ The client still gets kitr's normal 500 response; a route that throws `KitrError
 Reporters send in the background. In a script, a serverless function or a shutdown hook, wait for them with `flush(timeoutMs?)` before the process ends:
 
 ```ts
-// scripts/rebuild_invoices.ts
+// scripts/rebuild-invoices.ts
 import { createMonitoring } from '@kitr/monitoring'
 import { config } from '../config'
 
@@ -553,7 +553,7 @@ const monitoring = createMonitoring(config.monitoring)
 try {
   throw new Error('invoice INV-2026-007 has no lines')
 } catch (error) {
-  monitoring.captureException(error, { tags: { job: 'rebuild_invoices' } })
+  monitoring.captureException(error, { tags: { job: 'rebuild-invoices' } })
 } finally {
   await monitoring.flush(2_000)
 }

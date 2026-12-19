@@ -277,7 +277,7 @@ export default function NewInvoicePage() {
 In a project with [server actions](/packages/actions), the action validates with the same schema on the server:
 
 ```ts
-// app/actions/invoices/create_invoice.ts
+// app/actions/invoices/create-invoice.ts
 import { defineMutation } from '@kitr/actions'
 import { newInvoiceSchema } from '#app/validators/invoices'
 
@@ -336,7 +336,7 @@ The rules:
 For a rule the schema cannot check, such as "this customer exists", throw `KitrError.validation` with the field it belongs to:
 
 ```ts
-// app/actions/invoices/create_invoice.ts
+// app/actions/invoices/create-invoice.ts
 import { defineMutation } from '@kitr/actions'
 import { KitrError } from '@kitr/kitr/app'
 import { newInvoiceSchema } from '#app/validators/invoices'

@@ -25,7 +25,7 @@ Adds `@kitr/auth`, its provider, `config/auth.ts` and `app/abilities.ts`. The gu
 Every component can read the session. Show the signed-in user and a sign-out button:
 
 ```tsx
-// app/components/account_menu.tsx
+// app/components/account-menu.tsx
 import { useAuth, useUser } from '@kitr/auth'
 import { Link } from '@kitr/router'
 import type { User } from '#app/abilities'

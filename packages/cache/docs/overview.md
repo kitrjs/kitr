@@ -25,7 +25,7 @@ Adds `@kitr/cache`, its provider and `config/cache.ts` with the memory driver. N
 On the server, wrap a slow read in `remember()`. This controller builds a project report once every ten minutes:
 
 ```ts
-// server/controllers/reports_controller.ts
+// server/controllers/reports-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { useCache } from '@kitr/cache'
 import { buildProjectReport } from '#server/reports/project_report'

@@ -25,7 +25,7 @@ Adds `@kitr/api`, `config/api.ts`, `server/routes.ts` with a health route, and t
 Write a controller. Each method receives the request context and returns the response body:
 
 ```ts
-// server/controllers/orders_controller.ts
+// server/controllers/orders-controller.ts
 import type { HttpContext } from '@kitr/api'
 import { KitrError } from '@kitr/kitr/app'
 
@@ -50,7 +50,7 @@ Register it as a resource:
 // server/routes.ts
 import { defineRoutes } from '@kitr/kitr/app'
 import api from '@kitr/api/routes'
-import OrdersController from '#server/controllers/orders_controller'
+import OrdersController from '#server/controllers/orders-controller'
 
 export const routes = defineRoutes([api], (router) =>
   router.group({ prefix: '/api' }, (r) => r.resource('orders', OrdersController)),

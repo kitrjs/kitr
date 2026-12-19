@@ -109,7 +109,7 @@ export default defineConfig({ adapter, signInPath: '/sign-in' })
 With the provider registered, every component can read the session. Show Ada her name and a sign-out button:
 
 ```tsx
-// app/components/account_menu.tsx
+// app/components/account-menu.tsx
 import { useAuth, useUser } from '@kitr/auth'
 import { Link } from '@kitr/router'
 import type { User } from '#app/abilities'
@@ -191,7 +191,7 @@ export default function SignInPage() {
 ## Sign users out
 
 ```tsx
-// app/components/sign_out_button.tsx
+// app/components/sign-out-button.tsx
 import { useAuth } from '@kitr/auth'
 import { useNavigate } from '@kitr/router'
 
@@ -369,7 +369,7 @@ export default defineConfig({ adapter })
 To store tokens elsewhere, such as [Secure storage](/packages/secure-storage) in a mobile app, pass any object with `get()` and `set(token)` (either may return a promise):
 
 ```ts
-// app/auth/secure_tokens.ts
+// app/auth/secure-tokens.ts
 import type { TokenStorage } from '@kitr/auth'
 import { app } from '#app/app'
 
@@ -885,10 +885,10 @@ kitr add auth --provider session
 | Use | When |
 | --- | --- |
 | `--provider token` (the default) | A single-page app or native shell talking to an API that issues tokens. |
-| `--provider session` | The app has a kitr server (`kitr add server`) and server-rendered pages. The `saas` kit uses it. |
+| `--provider session` | The app has a kitr server (`kitr add server`) and server-rendered pages. The `fullstack` and `saas` kits use it. |
 | `--provider better-auth` | You want Better Auth's server, plugins and social sign-in. Its guards run in the browser only. |
 
-`--provider session` writes `server/auth.ts`, `server/controllers/auth_controller.ts`, the `/api/auth/*` routes, a sign-in page and `config/auth.ts` over `sessionAdapter`, and wraps page rendering in `app/server.ts` with `runWithSession`. With `@kitr/mail` installed it also writes the verification and reset emails.
+`--provider session` writes `server/auth.ts`, `server/controllers/auth-controller.ts`, the `/api/auth/*` routes, `config/auth.ts` over `sessionAdapter`, and a page at `/sign-in` that signs in and creates accounts (it calls `auth.signIn({ email, password, create: true })` for a new account). It wraps page rendering in `app/server.ts` with `runWithSession`, and makes the API client in `app/api/client.ts` carry the visitor's cookie while a page renders on the server. With `@kitr/mail` installed it also writes the verification and reset emails. Add [Shield](/packages/shield) too: the controller checks its CSRF token.
 
 > [!WARNING] Set SESSION_SECRET
 > Set `SESSION_SECRET` (at least 32 random characters, `openssl rand -base64 32`) and `APP_URL`; production refuses to boot without the secret.
@@ -919,7 +919,7 @@ Where sessions live is a `SessionStore`:
 
 `hashPassword(password)` returns a self-describing scrypt hash. `verifyPassword(password, hash)` compares in constant time, and `needsRehash(hash)` says when to upgrade a stored hash after sign-in.
 
-Users come from a `UserProvider`: `findByEmail`, `findById`, `create`, and optionally `setPasswordHash` and `markEmailVerified`. `createMemoryUserProvider` is the demo (seeded with `admin@example.com` and `member@example.com`, password `password`); implement the interface over your database and swap it in `server/auth.ts`.
+Users come from a `UserProvider`: `findByEmail`, `findById`, `create`, and optionally `setPasswordHash` and `markEmailVerified`. `createMemoryUserProvider` keeps users in memory, so a restart forgets them (the `saas` kit seeds `admin@example.com` and `member@example.com`, password `password`). Implement the interface over your database and swap it in `server/auth.ts`.
 
 ### The controller
 
@@ -1083,7 +1083,7 @@ Write an adapter when your identity provider has its own client, such as Firebas
 An adapter for Acme's single sign-on service, which keeps the session in another tab-aware client:
 
 ```ts
-// app/auth/acme_sso_adapter.ts
+// app/auth/acme-sso-adapter.ts
 import { type Abilities, type AuthAdapter, createSession } from '@kitr/auth'
 
 interface AcmeSsoClient {
@@ -1120,7 +1120,7 @@ Register it in the config like any adapter:
 // config/auth.ts
 import { defineConfig } from '@kitr/auth'
 import { type User, abilities } from '#app/abilities'
-import { acmeSsoAdapter } from '#app/auth/acme_sso_adapter'
+import { acmeSsoAdapter } from '#app/auth/acme-sso-adapter'
 import { ssoClient } from '#app/auth/sso_client'
 
 export default defineConfig({ adapter: acmeSsoAdapter<User>(ssoClient, abilities) })

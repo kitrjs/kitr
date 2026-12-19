@@ -25,7 +25,7 @@ Adds `@kitr/logger`, its provider and `config/logger.ts`. [server](/packages/ser
 In a controller, the logger is `ctx.logger`, a child of the app's logger that adds the request id to every line:
 
 ```ts
-// server/controllers/orders_controller.ts
+// server/controllers/orders-controller.ts
 import type { HttpContext } from '@kitr/api'
 
 export default class OrdersController {

@@ -41,7 +41,7 @@ export default definePackage({
     ctx.scripts.add('api:sync', 'kitr api:sync')
     ctx.agents.add(
       'api',
-      `- Endpoints: \`server/routes.ts\` (\`defineRoutes([api], ...)\` with \`.get/.post/.resource\` from \`@kitr/api/routes\`; realtime adds \`.ws\` to the same table), controllers in \`server/controllers/<name>_controller.ts\` (\`kitr make:controller <name> --resource\`). Validators go in \`static validation = { store: { body: schema } }\`.\n- Actions are for this app's own UI; API routes are for anything else (mobile, partners, webhooks) or when you want REST + OpenAPI.\n- The client is typed from \`ServerRoutes\` (\`typeof routes.$types\`); call \`registerRoutes(api, routes.toJSON())\` or use \`kitr api:sync\` to write the route table and openapi.json.`,
+      `- Endpoints: \`server/routes.ts\` (\`defineRoutes([api], ...)\` with \`.get/.post/.resource\` from \`@kitr/api/routes\`; realtime adds \`.ws\` to the same table), controllers in \`server/controllers/<name>-controller.ts\` (\`kitr make:controller <name> --resource\`). Validators go in \`static validation = { store: { body: schema } }\`.\n- Actions are for this app's own UI; API routes are for anything else (mobile, partners, webhooks) or when you want REST + OpenAPI.\n- The client is typed from \`ServerRoutes\` (\`typeof routes.$types\`); call \`registerRoutes(api, routes.toJSON())\` or use \`kitr api:sync\` to write the route table and openapi.json.`,
     )
   },
   remove(ctx) {

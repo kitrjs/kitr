@@ -265,7 +265,7 @@ Without the provider in `providers`, both throw `No binding named "db"`.
 The provider resolves `connect` during `app.boot()`, so `useDb` is synchronous after boot. Code that runs earlier, such as another provider's `register`, must await the binding:
 
 ```ts
-// app/providers/project_stats.ts
+// app/providers/project-stats.ts
 import { defineProvider } from '@kitr/kitr/app'
 import type { AppDb } from '#config/db'
 import { projects } from '#server/db/schema'

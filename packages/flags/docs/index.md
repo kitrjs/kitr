@@ -136,7 +136,7 @@ export const flags = defineFlags({
 Wrap `useFlag` once instead of repeating `typeof flags` in every component:
 
 ```ts
-// app/use_flag.ts
+// app/use-flag.ts
 import { useFlag } from '@kitr/flags/react'
 import type { flags } from '#app/flags'
 
@@ -150,7 +150,7 @@ export function useAcmeFlag<K extends keyof AcmeFlags & string>(key: K) {
 
 ```tsx
 // app/components/invoices/upload-hint.tsx
-import { useAcmeFlag } from '#app/use_flag'
+import { useAcmeFlag } from '#app/use-flag'
 
 export function UploadHint() {
   const maxMb = useAcmeFlag('max-upload-mb')
@@ -334,7 +334,7 @@ Values are escaped, so a string flag can't close the tag. The client keeps only 
 `flagsScript(values)` from `@kitr/flags/server` returns the same tag as a string, for a server that writes HTML by hand:
 
 ```ts
-// server/pages/invoice_print.ts
+// server/pages/invoice-print.ts
 import { flagsScript } from '@kitr/flags/server'
 
 const head = `<head><title>Invoice</title>${flagsScript({ 'invoice-layout': 'compact' })}</head>`
@@ -486,7 +486,7 @@ Each answer is coerced to the flag's declared type. One that can't be read count
 | `string` | Strings; numbers and booleans, turned into strings | None |
 
 ```ts
-// scripts/coercion_demo.ts
+// scripts/coercion-demo.ts
 import { createFlags, envFlagsProvider, staticFlagsProvider } from '@kitr/flags'
 import { flags } from '#app/flags'
 
@@ -597,7 +597,7 @@ A provider is an object with a `name`, an optional `init(context)` and `resolve(
 Use `init` to load everything a provider needs for one context, so `resolve` can answer from memory. This provider reads per-team overrides published as JSON at `https://flags.acme.com/teams/<teamId>.json`:
 
 ```ts
-// app/flag_providers/team_overrides.ts
+// app/flag_providers/team-overrides.ts
 import type { FlagsProvider, FlagValue } from '@kitr/flags'
 
 /** Overrides by team, from https://flags.acme.com/teams/<teamId>.json: { "new-dashboard": true }. */
@@ -626,7 +626,7 @@ If the fetch fails, `init` throws and the next provider answers. This sketch cac
 // config/flags.ts
 import { defineConfig, envFlagsProvider, percentageFlagsProvider } from '@kitr/flags'
 import { flags } from '#app/flags'
-import { teamOverridesProvider } from '#app/flag_providers/team_overrides'
+import { teamOverridesProvider } from '#app/flag_providers/team-overrides'
 
 export default defineConfig({
   definitions: flags,

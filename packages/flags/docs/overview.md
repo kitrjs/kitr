@@ -25,7 +25,7 @@ Adds `@kitr/flags`, its provider, `app/flags.ts` with two example flags and `con
 In a component, `useFlag` returns a flag's current value and re-renders when it changes:
 
 ```tsx
-// app/features/dashboard/dashboard_page.tsx
+// app/features/dashboard/dashboard-page.tsx
 import { useFlag } from '@kitr/flags/react'
 import type { flags } from '#app/flags'
 import { ClassicDashboard } from './classic_dashboard'

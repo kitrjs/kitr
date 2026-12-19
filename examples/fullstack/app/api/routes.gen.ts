@@ -4,30 +4,5 @@ export const routeTable = [
     "name": "health",
     "method": "GET",
     "path": "/api/health"
-  },
-  {
-    "name": "auth.session",
-    "method": "GET",
-    "path": "/api/auth/session"
-  },
-  {
-    "name": "auth.signIn",
-    "method": "POST",
-    "path": "/api/auth/sign-in"
-  },
-  {
-    "name": "auth.signUp",
-    "method": "POST",
-    "path": "/api/auth/sign-up"
-  },
-  {
-    "name": "auth.signOut",
-    "method": "POST",
-    "path": "/api/auth/sign-out"
-  },
-  {
-    "name": "auth.signOutAll",
-    "method": "POST",
-    "path": "/api/auth/sign-out-all"
   }
 ] as const

@@ -289,7 +289,7 @@ Intervals take a number and a unit: `250ms`, `30s`, `5m`, `1.5h`, `1d`. An inter
 A bad expression or interval throws at once, when the app boots. Check new expressions with `cronMatches()`:
 
 ```ts
-// scripts/check_cron.ts
+// scripts/check-cron.ts
 import { cronMatches, parseInterval } from '@kitr/jobs'
 
 cronMatches('0 3 * * *', new Date(2026, 10, 7, 3, 0)) // => true
@@ -408,7 +408,7 @@ export const exportProjects = defineJob<{ teamId: string }>('export_projects', {
 `useJobs(app).run(job, payload)` runs a job now, in this process, with its retries and timeout. Nothing is queued:
 
 ```ts
-// scripts/backfill_invoices.ts
+// scripts/backfill-invoices.ts
 import { useJobs } from '@kitr/jobs'
 import { generateInvoice } from '#server/jobs/generate_invoice'
 import { server } from '#server/main'
