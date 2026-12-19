@@ -109,7 +109,7 @@
     "react-dom": "^19.3.1",
     "tsdown": "^0.23.7",
     "typescript": "^5.9.3",
-    "vite": "^8.3.6"
+    "vite": "^8.3.7"
   },
   "keywords": [
     "kitr",

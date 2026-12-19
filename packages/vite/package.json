@@ -63,7 +63,7 @@
   "devDependencies": {
     "tsdown": "^0.23.7",
     "typescript": "^5.9.3",
-    "vite": "^8.3.6",
+    "vite": "^8.3.7",
     "@tanstack/router-plugin": "^1.168.48",
     "@tanstack/react-start": "^1.169.4",
     "@types/node": "^22.19.0",
