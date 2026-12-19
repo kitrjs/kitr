@@ -71,7 +71,7 @@
     "typescript": "^5.9.3",
     "tailwindcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
-    "vite": "^8.3.6"
+    "vite": "^8.3.7"
   },
   "keywords": [
     "kitr",
