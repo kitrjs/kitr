@@ -35,7 +35,8 @@ export const projectsQuery = queryFrom(api.projects.index.query())
 ```ts
 // app/routes.ts
 .page('/projects', {
-  loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery.options({})),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(projectsQuery.options({})),
   lazy: () => import('./pages/projects'),
 })
 ```

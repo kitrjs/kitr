@@ -37,7 +37,9 @@ import { auth } from '#server/auth'
 
 // ...inside the '/api' group:
 r.get('/health', [HealthController, 'show'], { name: 'health' })
-  .resource('projects', ProjectsController, { middleware: [sessionMiddleware(auth)] }),
+  .resource('projects', ProjectsController, {
+    middleware: [sessionMiddleware(auth)],
+  }),
 ```
 
 Check it from a terminal. Without a cookie, the server refuses:
@@ -52,7 +54,7 @@ curl localhost:3000/api/projects
 
 ## 3. Protect the page
 
-Signed-out visitors should go to the sign-in page instead of seeing an error. A route's `beforeLoad` runs before the page loads, on the server and in the browser. Add two lines to the projects route:
+Signed-out visitors should go to the sign-in page instead of seeing an error. A route's `beforeLoad` runs before the page loads, on the server and in the browser. Give the projects route a `beforeLoad`:
 
 ```ts
 // app/routes.ts
@@ -65,7 +67,8 @@ import { requireAuth } from '@kitr/router'
     await ensureSession(ctx)
     requireAuth()(ctx)
   },
-  loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery.options({})),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(projectsQuery.options({})),
   lazy: () => import('./pages/projects'),
 }),
 ```

@@ -1,6 +1,6 @@
 ---
 title: Create a package
-description: Write a kitr package that `kitr add` installs and wires, with a config file, a container service, a CLI command, a generator, doctor checks and docs.
+description: Write a kitr package that kitr add installs and wires, with a config file, a container service, a CLI command, a generator, doctor checks and docs.
 packages: server, testing
 time: 45 min
 ---

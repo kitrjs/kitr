@@ -73,7 +73,8 @@ import { projectsQuery } from '#app/queries/projects'
 
 // ...
 .page('/projects', {
-  loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery.options({})),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(projectsQuery.options({})),
   lazy: () => import('./pages/projects'),
 }),
 ```

@@ -1256,7 +1256,7 @@ export const kitManifests: Record<string, KitrManifest & { package: string }> = 
     "package": "@kitr/kit-fullstack",
     "name": "fullstack",
     "title": "Fullstack kit",
-    "summary": "Start the app kit with a server-rendered site, an API server, actions and realtime channels.",
+    "summary": "Start an app with server-rendered pages, its own API and sign-in that works, in one project.",
     "category": "kits",
     "runsOn": "both",
     "kind": "kit",
