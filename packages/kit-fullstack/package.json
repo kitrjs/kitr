@@ -1,6 +1,6 @@
 {
   "name": "@kitr/kit-fullstack",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "kitr new --kit fullstack: Server-rendered pages, an API server and cookie-session sign-in in one app, with forms, actions and realtime channels.",
   "kitr": {
     "name": "fullstack",

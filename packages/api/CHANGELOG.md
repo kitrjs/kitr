@@ -1,5 +1,17 @@
 # @kitr/api
 
+## 0.10.0
+
+### Patch Changes
+
+- f89d5db: Routes written as `[Controller, 'method']` now carry the method's output type to the client. The method name was widened to `string`, so every call through such a route was typed `never`.
+  
+  `createSessionController`'s `signIn` and `signUp` now say they always answer a user, so their client calls fit `sessionAdapter({ signIn })` without a cast.
+- Updated dependencies [f89d5db]
+  - @kitr/server@0.10.0
+  - @kitr/shield@0.10.0
+  - @kitr/core@0.10.0
+
 ## 0.9.3
 
 ### Patch Changes
