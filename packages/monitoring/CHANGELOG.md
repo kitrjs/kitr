@@ -1,5 +1,13 @@
 # @kitr/monitoring
 
+## 0.10.0
+
+### Patch Changes
+
+- Updated dependencies [f89d5db]
+  - @kitr/server@0.10.0
+  - @kitr/core@0.10.0
+
 ## 0.9.3
 
 ### Patch Changes

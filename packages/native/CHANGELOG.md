@@ -1,5 +1,13 @@
 # @kitr/native
 
+## 0.10.0
+
+### Patch Changes
+
+- @kitr/core@0.10.0
+  - @kitr/platform@0.10.0
+  - @kitr/react@0.10.0
+
 ## 0.9.3
 
 ### Patch Changes
