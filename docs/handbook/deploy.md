@@ -76,7 +76,7 @@ Add `node_modules`, `dist` and `.env` to `.dockerignore`, so local files never e
 
 - Run `npx kitr doctor --strict`. It fails on anything that would break at run time, such as a missing config file or dependency.
 - Run database migrations in the host's release step, before the new version starts. See [Save data in a database](/docs/database).
-- If you added [sign-in](/docs/sign-in), set `SESSION_SECRET`.
+- Apps with [sign-in](/docs/sign-in), which the `fullstack` and `saas` kits include, need `SESSION_SECRET`: kitr refuses to start without it.
 
 <details>
 <summary>Options: static sites, a separate API server, Cloudflare Workers, several instances</summary>
