@@ -129,4 +129,4 @@ export default function ProjectsPage() {
 - [ ] Typing one letter and pressing **Add** shows "Name must be at least 2 characters" under the field.
 - [ ] Adding **Docs rewrite** puts it at the bottom of the list and clears the field.
 
-Next, [ship it](/learn/ship-it).
+Next, [add sign-in](/learn/add-sign-in) so only your team sees the projects.

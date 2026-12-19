@@ -123,6 +123,9 @@ export function createServer(options: CreateServerOptions = {}): KitrServer {
       : createLogger({ name: 'kitr', level: (process.env.LOG_LEVEL as any) || undefined }))
 
   const h3 = new H3({
+    // h3 prints every error that is not its own HTTPError, a KitrError 401 included; onError below
+    // logs what deserves it (5xx) with the request id, and nothing else.
+    silent: true,
     onError: (error, event) => {
       const response = errorToResponse(error, event, { production: inProduction(app) })
       // A body nobody read is cancelled here with no reason, so the Node adapter does not

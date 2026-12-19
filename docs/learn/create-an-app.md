@@ -25,7 +25,7 @@ Open [http://localhost:3000](http://localhost:3000). You see a page that says **
 
 ## What you just made
 
-`--kit fullstack` picked a **kit**: a starting set of pages, a server and the packages they need, already wired together. This one gives you a website that renders on the server, an API next to it, forms, data loading and Tailwind for styling. Other kits start smaller or bigger; you can [compare them](/docs/kits) later.
+`--kit fullstack` picked a **kit**: a starting set of pages, a server and the packages they need, already wired together. This one gives you a website that renders on the server, an API next to it, sign-in, forms, data loading and Tailwind for styling. Other kits start smaller or bigger; you can [compare them](/docs/kits) later.
 
 These are the files you will touch in this tutorial:
 

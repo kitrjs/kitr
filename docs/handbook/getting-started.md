@@ -23,8 +23,8 @@ Open [http://localhost:3000](http://localhost:3000). You need [Node.js 22](https
 
 | Kit | You get | Pick it for |
 | --- | --- | --- |
-| `fullstack` | Server-rendered pages and an API in one app | Most web apps. The tutorial uses it. |
-| `saas` | `fullstack` plus sign-in, sign-up, password reset and a dashboard | A product with user accounts |
+| `fullstack` | Server-rendered pages, an API and sign-in in one app | Most web apps. The tutorial uses it. |
+| `saas` | `fullstack` plus email verification, password reset, mail and a dashboard | A product with user accounts |
 | `app` | A React app with no server | A front end for an API you already have |
 | `site` | A prerendered site with a blog and a newsletter form | A marketing site |
 | `server` | An API with no React | A backend for other apps |
