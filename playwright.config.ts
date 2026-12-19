@@ -110,6 +110,8 @@ export default defineConfig({
       url: `http://127.0.0.1:${ports.fullstack}/api/health`,
       timeout: 240_000,
       reuseExistingServer: !process.env.CI,
+      // The kit signs people in, and production boot wants a real secret: a throwaway one.
+      env: { SESSION_SECRET: 'e2e-session-secret-at-least-32-characters-long' },
     },
     {
       command: `node tests/e2e/prepare.mjs saas saas --build && cd ${apps}/saas && ${kitr} start site --host 127.0.0.1 --port ${ports.saas}`,

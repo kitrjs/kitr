@@ -35,8 +35,8 @@ import { type User, abilities } from '#app/abilities'
 
 /** shield's double-submit token: the readable cookie, echoed in a header on writes. */
 const csrfToken = () => {
-  const match = /(?:^|;\\s*)kitr-csrf=([^;]+)/.exec(document.cookie)
-  return match ? decodeURIComponent(match[1]!) : ''
+  const value = /(?:^|;\\s*)kitr-csrf=([^;]+)/.exec(document.cookie)?.[1]
+  return value ? decodeURIComponent(value) : ''
 }
 
 async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {

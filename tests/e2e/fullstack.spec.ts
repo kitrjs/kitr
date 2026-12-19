@@ -190,3 +190,30 @@ test.describe('actions', () => {
     expect(baseURL).toBeTruthy()
   })
 })
+
+test.describe('sign-in', () => {
+  test('the kit page creates an account, and the session cookie signs later requests in', async ({
+    page,
+  }) => {
+    const errors = watchForErrors(page)
+    const email = `e2e-${Date.now()}@example.com`
+    await page.goto('/sign-in')
+    await page.getByRole('button', { name: 'Create one' }).click()
+    await page.getByLabel('Email').fill(email)
+    await page.getByLabel('Password').fill('a-long-password')
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page).toHaveURL(/\/$/)
+    const session = await page.request.get('/api/auth/session')
+    expect(await session.json()).toMatchObject({ user: { email } })
+    expect(errors.filter((e) => !/favicon/.test(e))).toEqual([])
+  })
+
+  test('writes without the CSRF token are refused', async ({ baseURL }) => {
+    const api = await request.newContext({ baseURL })
+    const res = await api.post('/api/auth/sign-in', {
+      data: { email: 'nobody@example.com', password: 'whatever-123' },
+    })
+    expect(res.status()).toBe(403)
+    await api.dispose()
+  })
+})
