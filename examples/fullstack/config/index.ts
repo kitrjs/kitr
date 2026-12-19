@@ -7,6 +7,7 @@ import query from './query'
 import realtime from './realtime'
 import seo from './seo'
 import server from './server'
+import shield from './shield'
 import storage from './storage'
 import tailwind from './tailwind'
 import theme from './theme'
@@ -21,6 +22,7 @@ export const config = {
   realtime,
   seo,
   server,
+  shield,
   storage,
   tailwind,
   theme,

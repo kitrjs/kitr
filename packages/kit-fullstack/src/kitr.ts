@@ -28,13 +28,17 @@ export default definePackage({
       'tailwind',
       'theme',
       'toast',
-      'auth',
       'storage',
       'testing',
       'seo',
       'actions',
       'api',
       'realtime',
+      // Security headers, rate limits and the CSRF check the session's sign-in form needs.
+      'shield',
+      // Cookie sessions: sign-in, sign-up and server-rendered guards. After api, so its routes join
+      // the server table. No email verification until `kitr add mail`.
+      { name: 'auth', answers: { provider: 'session', emails: false } },
     ],
     components: [
       'icon',

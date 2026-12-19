@@ -56,6 +56,31 @@ const PLAIN_PAGE_HANDLER = 'return handler.fetch(request, options)'
 const SESSION_PAGE_HANDLER =
   'return runWithSession(auth, request, () => handler.fetch(request, options))'
 
+/** The API client `kitr add api` writes, and the one that carries the visitor's cookie while a page renders on the server. */
+const PLAIN_API_CLIENT =
+  /\/\*\* Typed, no codegen: route names, params, bodies and outputs come from the server table\. \*\/\nexport const api = createApiClient<ServerRoutes>\(\{ baseUrl: typeof window === 'undefined' \? `http:\/\/localhost:\$\{process\.env\.PORT \?\? 3000\}` : '' \}\)\n/
+const SESSION_API_CLIENT = `/**
+ * While a page renders on the server, an API call runs in this process against the kitr server,
+ * carrying the visitor's cookie, so loaders see the signed-in user. \`import.meta.env.SSR\` is false
+ * in the browser bundle, which drops all of it.
+ */
+async function serverFetch(request: Request): Promise<Response> {
+  const [{ getRequest }, { server }] = await Promise.all([
+    import('@tanstack/react-start/server'),
+    import('#server/main'),
+  ])
+  const cookie = getRequest().headers.get('cookie')
+  if (cookie) request.headers.set('cookie', cookie)
+  return server.fetch(request)
+}
+
+/** Typed, no codegen: route names, params, bodies and outputs come from the server table. The browser's cookie and CSRF token ride along. */
+export const api = createApiClient<ServerRoutes>({
+  baseUrl: import.meta.env.SSR ? 'http://localhost' : '',
+  ...(import.meta.env.SSR ? { fetch: serverFetch } : {}),
+})
+`
+
 /**
  * `kitr add auth --provider session` without a choice means cookie sessions when the project has
  * a server to hold them, and bearer tokens (what the SPA kits have always had) when it does not.
@@ -84,7 +109,20 @@ function setupSession(ctx: AddContext) {
   ctx.config('auth', sessionConfig)
   ctx.write('server/auth.ts', serverAuth)
   ctx.write('server/controllers/auth-controller.ts', authController(emails))
-  if (emails) ctx.write('server/mail/auth.tsx', authMail)
+  if (emails) {
+    ctx.write('server/mail/auth.tsx', authMail)
+    // The mail preview at /_kitr/mail (from `kitr add mail`) shows the two auth emails too.
+    ctx.edit('server/main.ts', (_mod, src) => {
+      const preview = /mailPreview\(server, \[([^\]]*)\]\)/.exec(src)
+      if (!preview || src.includes('verifyEmailMail')) return src
+      const list = [preview[1]!.trim(), 'verifyEmailMail', 'resetPasswordMail'].filter(Boolean)
+      const imports = "import { resetPasswordMail, verifyEmailMail } from './mail/auth'\n"
+      const withList = src.replace(preview[0], `mailPreview(server, [${list.join(', ')}])`)
+      return withList.includes("import { welcomeMail } from './mail/welcome'\n")
+        ? withList.replace("import { welcomeMail } from './mail/welcome'\n", `${imports}$&`)
+        : withList.replace("import { mailPreview } from '@kitr/mail'\n", `$&${imports}`)
+    })
+  }
   ctx.env.schema('server', 'SESSION_SECRET', 'e.string({ optional: true })', '')
   ctx.env.add({ APP_URL: 'http://localhost:3000' }, 'Auth: where links in emails point')
 
@@ -126,19 +164,24 @@ function setupSession(ctx: AddContext) {
     }
   }
 
-  // Pages render inside the request's session, so beforeLoad and loaders see it during SSR.
-  ctx.edit('app/server.ts', (_mod, src) =>
-    src.includes('runWithSession') || !src.includes(PLAIN_PAGE_HANDLER)
+  // Pages render inside the request's session, so beforeLoad and loaders see it during SSR. This
+  // waits for the web platform's server entry, which `kitr new` writes after the packages.
+  ctx.edit('app/server.ts', (_mod, src) => {
+    // Server-rendered pages call the API in-process with the visitor's cookie, or a reload signs them out.
+    ctx.edit('app/api/client.ts', (_m, client) =>
+      client.replace(PLAIN_API_CLIENT, SESSION_API_CLIENT),
+    )
+    return src.includes('runWithSession') || !src.includes(PLAIN_PAGE_HANDLER)
       ? src
       : src
           .replace(
             "import { server } from '#server/main'\n",
             "import { runWithSession } from '@kitr/auth/server'\nimport { auth } from '#server/auth'\nimport { server } from '#server/main'\n",
           )
-          .replace(PLAIN_PAGE_HANDLER, SESSION_PAGE_HANDLER),
-  )
+          .replace(PLAIN_PAGE_HANDLER, SESSION_PAGE_HANDLER)
+  })
   if (ctx.has('react') && !ctx.exists('app/pages/sign-in.tsx')) {
-    ctx.write('app/pages/sign-in.tsx', signInPage)
+    ctx.write('app/pages/sign-in.tsx', signInPage(ctx.hasPackage('tailwind')))
     if (!ctx.routes.addPage('/sign-in', './pages/sign-in'))
       ctx.log.warn(
         "Add the sign-in page to app/routes.ts by hand: .page('/sign-in', { lazy: () => import('./pages/sign-in') })",

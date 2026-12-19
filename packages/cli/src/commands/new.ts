@@ -89,6 +89,9 @@ export const newCommand = defineCommand({
       platformRequires.push(...((await loadFactory(ctx, spec.type))({}).definition.requires ?? []))
     }
     const added = new Set<string>()
+    // The platforms are written after the packages: edits a package makes to app/server.ts or
+    // server/main.ts wait for them.
+    codemods.deferMissing()
     await configurePackages(ctx, codemods, [...platformRequires, ...kitPackages], {
       install: args.install,
       yes: true,
@@ -112,6 +115,7 @@ export const newCommand = defineCommand({
       log.success(`platform ${name} (${spec.type})`)
       ctx.pkg = JSON.parse(ctx.read('package.json'))
     }
+    codemods.applyDeferred()
     await codemods.flush({ install: false })
     if (kit.components?.length && kitPackages.includes('theme')) {
       // The registry client lives with the theme package (`kitr ui add`): found next to the CLI in a

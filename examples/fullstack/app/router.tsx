@@ -1,3 +1,4 @@
+import type { KitrApp } from '@kitr/kitr/app'
 import type { Session } from '@kitr/auth'
 import { createKitrRouter } from '@kitr/router'
 import type { User } from '#app/abilities'
@@ -5,17 +6,17 @@ import { app } from './app'
 import { routes } from './routes'
 
 export function getRouter() {
-  return createKitrRouter({
-    routes,
-    app,
-    context: {
-      // A live getter, so requireAuth() sees the session the auth provider restores during boot.
-      get session() {
-        const auth = app.container.has('auth') ? app.container.use('auth') : null
-        return (auth?.session ?? null) as Session<User> | null
-      },
+  const scope: { app: KitrApp } = { app }
+  const live = new Proxy({} as Session<User>, {
+    get(_target, key) {
+      const { container } = scope.app
+      const session = container.has('auth') ? (container.use('auth').session as Session<User>) : null
+      return session ? Reflect.get(session, key) : key === 'user' ? null : undefined
     },
   })
+  const router = createKitrRouter({ routes, app, context: { session: live } })
+  scope.app = router.options.context.app
+  return router
 }
 
 declare module '@tanstack/react-router' {

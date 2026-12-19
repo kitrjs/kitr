@@ -16,7 +16,33 @@ export type RouteTableSide = 'app' | 'server'
 export class Codemods {
   private deps = new Map<string, { version: string; dev: boolean }>()
   private removals = new Set<string>()
+  /**
+   * While `kitr new` configures a kit's packages, the platforms (which write app/server.ts,
+   * server/main.ts and friends) do not exist yet. Edits to those files are held here and applied by
+   * `applyDeferred()` once the platforms are written, so a package wires itself the same way
+   * whether it is added by a kit or later by `kitr add`.
+   */
+  private deferred: Array<{ file: () => string; run: () => void }> | undefined
   constructor(readonly ctx: ProjectContext) {}
+
+  /** Hold edits to files that do not exist yet, until `applyDeferred()`. */
+  deferMissing() {
+    this.deferred ??= []
+  }
+
+  /** Apply the held edits whose file exists now, in the order they were made, and stop holding. */
+  applyDeferred() {
+    const held = this.deferred ?? []
+    this.deferred = undefined
+    for (const edit of held) if (existsSync(this.ctx.path(edit.file()))) edit.run()
+  }
+
+  /** True when the edit was held for later. */
+  private defer(file: () => string, run: () => void): boolean {
+    if (!this.deferred || existsSync(this.ctx.path(file()))) return false
+    this.deferred.push({ file, run })
+    return true
+  }
 
   /** Queue dependencies; written to package.json by `flush()`, installed unless `--no-install`. */
   installPackages(packages: Array<string | { name: string; version?: string; dev?: boolean }>) {
@@ -233,6 +259,13 @@ export class Codemods {
    * `server` platform's `entry` option when one is listed in kitrrc.ts, else `server/main.ts`.
    */
   attachToServer(options: { marker: string; import?: string; line: string; first?: boolean }) {
+    if (
+      this.defer(
+        () => this.serverEntry(),
+        () => this.attachToServer(options),
+      )
+    )
+      return
     const file = this.serverEntry()
     const full = this.ctx.path(file)
     if (!existsSync(full)) return
@@ -572,6 +605,13 @@ export class Codemods {
     edit: (mod: any, src: string) => void | string,
     options: { quote?: 'single' | 'double' } = {},
   ) {
+    if (
+      this.defer(
+        () => file,
+        () => this.editFile(file, edit, options),
+      )
+    )
+      return
     const full = this.ctx.path(file)
     if (!existsSync(full)) return this.ctx.log.step(`skip ${file} (missing)`)
     const src = readFileSync(full, 'utf8')
@@ -783,6 +823,20 @@ export class Codemods {
       execSync(cmd, { cwd: this.ctx.root, stdio: this.ctx.verbose ? 'inherit' : 'pipe' })
       // Biome may only exist now.
       this.format()
+      this.reloadWatchers()
+    }
+  }
+
+  /**
+   * A running \`kitr dev\` reloads the files this run edited as soon as they change, before the
+   * packages they import are installed, and stops on the missing module. Writing them again once
+   * the install is done makes its watchers load them again, now that the imports resolve.
+   */
+  private reloadWatchers() {
+    for (const file of this.ctx.touched) {
+      if (!/\.(?:[cm]?[jt]sx?)$/.test(file)) continue
+      const full = this.ctx.path(file)
+      if (existsSync(full)) writeFileSync(full, readFileSync(full))
     }
   }
 }

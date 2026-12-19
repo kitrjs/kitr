@@ -990,6 +990,9 @@ importers:
       '@kitr/server':
         specifier: workspace:*
         version: link:../../packages/server
+      '@kitr/shield':
+        specifier: workspace:*
+        version: link:../../packages/shield
       '@kitr/state':
         specifier: workspace:*
         version: link:../../packages/state

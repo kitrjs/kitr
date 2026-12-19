@@ -59,10 +59,12 @@ async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Pr
  * The session lives in an HttpOnly cookie the server sets (server/controllers/auth_controller.ts);
  * this adapter never sees a token. Server rendering reads the same session from the request.
  */
-const adapter = sessionAdapter<User>({
+const adapter = sessionAdapter<User, { email: string; password: string; create?: boolean }>({
   abilities,
   fetchSession: () => call<SessionPayload<User>>('GET', 'session'),
-  signIn: (credentials) => call('POST', 'sign-in', credentials),
+  // The sign-in page also creates accounts: \`create: true\` signs up, and the server signs the new user in.
+  signIn: ({ create, ...credentials }) =>
+    call('POST', create ? 'sign-up' : 'sign-in', credentials),
   signOut: () => call('POST', 'sign-out'),
 })
 
@@ -161,45 +163,105 @@ export const resetPasswordMail = defineMail<AuthMailProps>('reset-password', {
 })
 `
 
-/** A plain sign-in page for projects without a kit's components. */
-export const signInPage = `import { useAuth } from '@kitr/auth'
+/**
+ * The sign-in page: sign in, or create an account with the same form. Tailwind classes on the
+ * theme's tokens when the project has them, plain inline styles otherwise.
+ */
+export const signInPage = (tailwind: boolean) => {
+  const css = (classes: string, style: string) =>
+    tailwind ? `className="${classes}"` : `style={${style}}`
+  const field = css(
+    'flex h-9 w-full rounded-md border border-border bg-background px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+    "{ display: 'block', width: '100%', padding: 8, marginTop: 4 }",
+  )
+  return `import { useAuth } from '@kitr/auth'
 import { useNavigate } from '@kitr/router'
 import { useState } from 'react'
 import type { User } from '#app/abilities'
 
-/** Replace the markup with your own components; the logic is one \`auth.signIn()\` call. */
+/** What config/auth.ts sends: \`create\` goes to /api/auth/sign-up instead of /api/auth/sign-in. */
+type Credentials = { email: string; password: string; create?: boolean }
+
+/** Only a path on this site: never send someone to another origin after signing in. */
+function redirectTarget() {
+  const to = new URLSearchParams(location.search).get('redirect') ?? '/'
+  return to.startsWith('/') && !to.startsWith('//') ? to : '/'
+}
+
+/** Sign in, or create an account with the same form. The logic is one \`auth.signIn()\` call: restyle the rest freely. */
 export default function SignInPage() {
-  const auth = useAuth<User, { email: string; password: string }>()
+  const auth = useAuth<User, Credentials>()
   const navigate = useNavigate()
+  const [create, setCreate] = useState(false)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   return (
-    <main style={{ maxWidth: 360, margin: '4rem auto', padding: 16 }}>
-      <h1>Sign in</h1>
+    <main ${css('mx-auto max-w-sm space-y-6 px-6 py-16', "{ maxWidth: 360, margin: '4rem auto', padding: 16 }")}>
+      <h1 ${css('text-2xl font-semibold tracking-tight', '{}')}>{create ? 'Create an account' : 'Sign in'}</h1>
       <form
+        ${css('space-y-4', "{ display: 'grid', gap: 12 }")}
         onSubmit={async (event) => {
           event.preventDefault()
           const form = new FormData(event.currentTarget)
+          setBusy(true)
+          setError(null)
           try {
-            await auth.signIn({ email: String(form.get('email')), password: String(form.get('password')) })
-            await navigate({ to: new URLSearchParams(location.search).get('redirect') ?? '/' })
+            await auth.signIn({ email: String(form.get('email')), password: String(form.get('password')), create })
+            await navigate({ to: redirectTarget() })
           } catch (e) {
-            setError(e instanceof Error ? e.message : 'Could not sign in')
+            setError(e instanceof Error ? e.message : 'Something went wrong. Try again.')
+          } finally {
+            setBusy(false)
           }
         }}
       >
-        <p>
-          <input name="email" type="email" autoComplete="email" placeholder="Email" required />
-        </p>
-        <p>
-          <input name="password" type="password" autoComplete="current-password" placeholder="Password" required />
-        </p>
-        {error ? <p role="alert">{error}</p> : null}
-        <button type="submit">Sign in</button>
+        <label ${css('block space-y-1.5 text-sm font-medium', "{ display: 'block' }")}>
+          Email
+          <input name="email" type="email" autoComplete="email" required ${field} />
+        </label>
+        <label ${css('block space-y-1.5 text-sm font-medium', "{ display: 'block' }")}>
+          Password
+          <input
+            name="password"
+            type="password"
+            autoComplete={create ? 'new-password' : 'current-password'}
+            minLength={create ? 8 : undefined}
+            required
+            ${field}
+          />
+        </label>
+        {create ? <p ${css('text-sm text-muted-foreground', '{ margin: 0 }')}>At least 8 characters.</p> : null}
+        {error ? (
+          <p role="alert" ${css('text-sm text-destructive', "{ color: 'crimson' }")}>
+            {error}
+          </p>
+        ) : null}
+        <button
+          type="submit"
+          disabled={busy}
+          ${css('inline-flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-50', "{ padding: '8px 16px' }")}
+        >
+          {busy ? 'One moment' : create ? 'Create account' : 'Sign in'}
+        </button>
       </form>
+      <p ${css('text-sm text-muted-foreground', '{}')}>
+        {create ? 'Already have an account?' : 'No account yet?'}{' '}
+        <button
+          type="button"
+          ${css('font-medium text-foreground underline underline-offset-4', "{ background: 'none', border: 0, padding: 0, textDecoration: 'underline', cursor: 'pointer' }")}
+          onClick={() => {
+            setCreate(!create)
+            setError(null)
+          }}
+        >
+          {create ? 'Sign in' : 'Create one'}
+        </button>
+      </p>
     </main>
   )
 }
 `
+}
 
 /** `server/better_auth.ts`: the Better Auth server as a provider, so it lives in the container like everything else. */
 export const betterAuthProvider = `import { defineProvider } from '@kitr/kitr/app'

@@ -1273,6 +1273,10 @@ export const kitManifests: Record<string, KitrManifest & { package: string }> = 
           "text": "`server/routes.ts` serves typed routes to the app and to any other client, with an OpenAPI file."
         },
         {
+          "title": "Sign-in that works",
+          "text": "Cookie sessions with a sign-in and sign-up page at `/sign-in`, CSRF protection, and guards that see the user while the page renders on the server."
+        },
+        {
           "title": "Actions for the UI",
           "text": "Functions in `app/actions/` run on the server and are called like local functions."
         },
